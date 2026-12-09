@@ -157,7 +157,7 @@
       .user-mail { font-size: .85rem; color: var(--muted); font-weight: 600; word-break: break-all; }
       .tabs {
         max-width: 1180px; margin: 0 auto; padding: 0 16px;
-        display: flex; gap: 4px;
+        display: flex; gap: 4px; flex-wrap: wrap;
       }
       .tab-btn {
         border: 0; background: transparent; color: var(--muted);
@@ -252,7 +252,7 @@
       .stat span { display: block; font-size: .76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
       .stat b { font-size: 1.35rem; font-weight: 800; }
       .sale-item, .rank-item {
-        display: flex; gap: 12px; align-items: center;
+        display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
         padding: 11px 2px; border-bottom: 1px solid var(--line);
       }
       .sale-item:last-child, .rank-item:last-child { border-bottom: 0; }
@@ -334,6 +334,80 @@
       .pill { font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 3px 9px; background: var(--teal-soft); color: var(--teal); }
       .pill.owner { background: var(--lime-soft); color: var(--lime-strong); }
 
+      /* ---------- Notas Fiscais ---------- */
+      .nf-badge { font-size: .7rem; font-weight: 800; letter-spacing: .04em; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+      .nf-badge.nfse { background: var(--teal-soft); color: var(--teal); }
+      .nf-badge.nfe { background: var(--lime-soft); color: var(--lime-strong); }
+      .nf-status { font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+      .nf-status.rascunho { background: var(--surface-2); color: var(--muted); }
+      .nf-status.emitida { background: var(--lime); color: #10160f; }
+      .nf-item { padding: 14px 2px; border-bottom: 1px solid var(--line); }
+      .nf-item:last-child { border-bottom: 0; }
+      .nf-item-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+      .nf-item-head .nm { font-weight: 800; font-size: 1rem; }
+      .nf-meta { font-size: .83rem; color: var(--muted); line-height: 1.5; }
+      .nf-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+      .nf-actions .btn { flex: 1 1 auto; }
+      .emit-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 760px) { .emit-grid { grid-template-columns: 1fr 1fr; } }
+      .emit-card { border: 1.5px solid var(--line); border-radius: 14px; padding: 16px; }
+      .emit-card h3 { margin: 0 0 2px; font-size: 1.02rem; font-weight: 800; }
+      .emit-card .sub2 { font-size: .83rem; color: var(--muted); margin: 0 0 12px; }
+      .check-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+      .check-item { display: flex; gap: 11px; align-items: flex-start; width: 100%; text-align: left; background: var(--surface-2); border: 1.5px solid transparent; border-radius: 12px; padding: 12px; cursor: pointer; font: inherit; color: var(--ink); }
+      .check-item .box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--line); background: var(--surface); flex: none; display: flex; align-items: center; justify-content: center; font-size: .9rem; font-weight: 900; color: transparent; margin-top: 1px; }
+      .check-item.done { border-color: var(--lime); background: var(--lime-soft); }
+      .check-item.done .box { background: var(--lime); border-color: var(--lime); color: #10160f; }
+      .check-item b { display: block; font-size: .93rem; }
+      .check-item span { font-size: .83rem; color: var(--muted); line-height: 1.45; display: block; }
+      .alert-box { border-radius: 12px; padding: 13px 14px; font-size: .9rem; line-height: 1.5; margin-top: 14px; }
+      .alert-box.warnbox { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+      @media (prefers-color-scheme: dark) { .alert-box.warnbox { background: #2f2005; color: #fcd34d; border-color: #92400e; } }
+      .alert-box.infobox { background: var(--teal-soft); color: var(--ink); border: 1px solid var(--line); }
+      .alert-box strong { display: block; margin-bottom: 3px; }
+      .tot-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+      .tot-table th { text-align: left; font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 7px 6px; border-bottom: 2px solid var(--line); }
+      .tot-table td { padding: 9px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .tot-table tr:last-child td { border-bottom: 0; }
+      .tot-table .r { text-align: right; white-space: nowrap; }
+      @media (max-width: 560px) { .tot-table .hide-m { display: none; } }
+      .anexo-chip { display: flex; align-items: center; gap: 8px; background: var(--surface-2); border-radius: 10px; padding: 8px 10px; font-size: .84rem; margin-bottom: 7px; flex-wrap: wrap; }
+      .anexo-chip .grow { flex: 1; min-width: 0; word-break: break-all; font-weight: 600; }
+      .anexo-chip a { color: var(--teal); font-weight: 800; text-decoration: none; }
+      .nota-item-row { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+      .nota-item-row label { font-size: .75rem; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px; }
+      .nota-item-row input { width: 100%; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--surface); }
+      .nota-item-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+      .nota-item-grid2 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+      @media (max-width: 480px) { .nota-item-grid, .nota-item-grid2 { grid-template-columns: 1fr 1fr; } .nota-item-grid .full-m { grid-column: 1 / -1; } }
+      .official-links { display: grid; grid-template-columns: 1fr; gap: 10px; }
+      @media (min-width: 720px) { .official-links { grid-template-columns: 1fr 1fr; } }
+      .official-card { border: 1.5px solid var(--line); border-radius: 14px; padding: 15px; }
+      .official-card h3 { margin: 0 0 5px; font-size: .98rem; font-weight: 800; }
+      .official-card p { margin: 0 0 11px; font-size: .85rem; color: var(--muted); line-height: 1.5; }
+      .ready-row { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0 14px; }
+      .ready-badge { font-size: .76rem; font-weight: 800; border-radius: 999px; padding: 5px 11px; }
+      .ready-badge.ok { background: var(--lime); color: #10160f; }
+      .ready-badge.ok-teal { background: var(--teal); color: #fff; }
+      @media (prefers-color-scheme: dark) { .ready-badge.ok-teal { color: #06231f; } }
+      .ready-badge.miss { background: var(--danger-soft); color: var(--danger); }
+      .ready-summary { font-size: .86rem; font-weight: 700; background: var(--surface-2); border-radius: 10px; padding: 9px 11px; margin-bottom: 14px; line-height: 1.5; }
+      .doc-section { border-top: 2px solid var(--line); margin-top: 16px; padding-top: 14px; }
+      .doc-section h4 { margin: 0 0 4px; font-size: .98rem; font-weight: 800; }
+      .doc-section .dsub { font-size: .82rem; color: var(--muted); margin: 0 0 12px; }
+      .doc-group-title { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 14px 0 8px; }
+      .doc-item { background: var(--surface-2); border: 1.5px solid transparent; border-radius: 12px; padding: 11px 12px; margin-bottom: 9px; }
+      .doc-item.done { border-color: var(--lime); background: var(--lime-soft); }
+      .doc-toggle { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; background: transparent; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--ink); }
+      .doc-toggle .box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--line); background: var(--surface); flex: none; display: flex; align-items: center; justify-content: center; font-size: .9rem; font-weight: 900; color: transparent; margin-top: 1px; }
+      .doc-item.done .doc-toggle .box { background: var(--lime); border-color: var(--lime); color: #10160f; }
+      .doc-toggle b { display: block; font-size: .92rem; }
+      .doc-toggle span { font-size: .82rem; color: var(--muted); line-height: 1.45; display: block; }
+      .doc-note { margin-top: 9px; }
+      .doc-note label { font-size: .74rem; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px; }
+      .doc-note input { width: 100%; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--surface); min-height: 2.5rem; }
+      .emit-fields .field { margin-bottom: 10px; }
+
       #toast {
         position: fixed; left: 50%; bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
         transform: translateX(-50%) translateY(20px);
@@ -385,6 +459,7 @@
         <nav class="tabs" role="tablist" aria-label="Seções do app">
           <button class="tab-btn" role="tab" data-tab="catalogo" aria-selected="true">Catálogo</button>
           <button class="tab-btn" role="tab" data-tab="vendas" aria-selected="false">Vendas</button>
+          <button class="tab-btn" role="tab" data-tab="notas" aria-selected="false">Notas Fiscais</button>
           <button class="tab-btn" role="tab" data-tab="relatorios" aria-selected="false">Relatórios</button>
           <button class="tab-btn" role="tab" data-tab="ajustes" aria-selected="false">Ajustes</button>
         </nav>
@@ -439,6 +514,80 @@
             <div id="salesEmpty" class="empty" hidden>
               <strong>Nenhuma venda ainda</strong>
               Registre a primeira venda da feira.
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Notas Fiscais ===== -->
+        <section id="tab-notas" hidden>
+          <div class="panel">
+            <h2>Notas Fiscais — MEI</h2>
+            <p class="desc">O app <strong>prepara e guarda</strong> as notas. Quem <strong>autoriza</strong> a nota é sempre o sistema oficial do governo — NFS-e no Emissor Nacional e NF-e no portal da Secretaria da Economia de Goiás. Depois de emitir lá, volte aqui, marque como <strong>emitida</strong> e anexe o PDF e o XML.</p>
+            <div class="official-links">
+              <div class="official-card">
+                <h3>NFS-e — Serviços</h3>
+                <p>Para serviços do Marco e da Flávia. Emissão gratuita no Emissor Nacional, com login gov.br — <strong>sem certificado digital</strong>.</p>
+                <a class="btn teal small" href="https://www.gov.br/nfse" target="_blank" rel="noopener">Abrir Emissor Nacional (gov.br/nfse)</a>
+              </div>
+              <div class="official-card">
+                <h3>NF-e — Venda de produtos (modelo 55)</h3>
+                <p>Para venda de produtos em Goiás. Emissão no portal da Secretaria da Economia de Goiás, com os pré-requisitos do checklist abaixo.</p>
+                <a class="btn primary small" href="https://nfe.sefaz.go.gov.br/" target="_blank" rel="noopener">Abrir portal NF-e — Economia GO</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Emitentes MEI</h2>
+            <p class="desc">Cadastre os dados dos dois MEI. Todos os campos — da empresa e da documentação — começam vazios: preencha com os dados reais de cada CNPJ. Em <strong>“Documentação necessária”</strong>, marque o que cada empresa já tem, anote números e validades, e veja o resumo de prontidão para NFS-e e NF-e.</p>
+            <div class="emit-grid" id="emitentesGrid"></div>
+          </div>
+
+          <div class="panel">
+            <h2>Pré-requisitos em Goiás — resumo</h2>
+            <p class="desc">O checklist marcável de cada empresa fica dentro do cadastro dela, na seção <strong>“Documentação necessária”</strong> (acima) — é lá que você marca o que já tem, anota números e validades e vê se ela está pronta. Resumo do que é exigido:</p>
+            <p class="desc" style="margin-bottom:6px"><strong>NFS-e (serviços):</strong> CNPJ ativo, conta gov.br nível prata ou ouro e cadastro no Emissor Nacional. Sem certificado digital.</p>
+            <p class="desc"><strong>NF-e (produtos, Goiás):</strong> inscrição estadual (CCE), certificado digital e-CNPJ (A1 ou A3), credenciamento no portal NF-e da Economia-GO e adesão ao DT-e. Sem esses itens, a NF-e não é autorizada.</p>
+            <div class="alert-box warnbox">
+              <strong>⚠ Nota avulsa (NFA-e) não serve para MEI em Goiás</strong>
+              A NFA-e de Goiás é voltada a produtor rural e situações específicas — não substitui a NF-e do MEI que vende produtos. Para vender com nota, o caminho do MEI em Goiás é a NF-e modelo 55 com inscrição estadual, certificado e credenciamento.
+            </div>
+            <div class="alert-box infobox">
+              <strong>E a NFS-e de serviços?</strong>
+              Não precisa de certificado digital nem de inscrição estadual: basta o cadastro no Emissor Nacional com a conta gov.br do MEI (nível prata ou ouro pode ser exigido pelo município). A emissão é gratuita.
+            </div>
+          </div>
+
+          <div class="stat-row" style="grid-template-columns:1fr 1fr">
+            <div class="stat"><span>Emitidas este mês</span><b id="nfStatMonth" class="mono">R$ 0,00</b></div>
+            <div class="stat"><span>Emitidas este ano</span><b id="nfStatYear" class="mono">R$ 0,00</b></div>
+          </div>
+
+          <div class="panel">
+            <h2>Totais por mês — para a declaração anual do MEI (DASN-SIMEI)</h2>
+            <p class="desc">Soma somente das notas com status <strong>emitida</strong>, separada por emitente e tipo. Use estes totais para conferir a receita bruta anual declarada.</p>
+            <div id="nfTotals"></div>
+          </div>
+
+          <div class="toolbar">
+            <button id="newNotaNfseBtn" class="btn teal" type="button">+ Nova NFS-e (serviço)</button>
+            <button id="newNotaNfeBtn" class="btn primary" type="button">+ Nova NF-e (produto)</button>
+            <div class="seg" role="group" aria-label="Filtrar notas">
+              <button type="button" data-nf-filter="todas" aria-pressed="true">Todas</button>
+              <button type="button" data-nf-filter="NFSe" aria-pressed="false">NFS-e</button>
+              <button type="button" data-nf-filter="NFe" aria-pressed="false">NF-e</button>
+              <button type="button" data-nf-filter="rascunho" aria-pressed="false">Rascunhos</button>
+              <button type="button" data-nf-filter="emitida" aria-pressed="false">Emitidas</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Notas preparadas e emitidas</h2>
+            <p class="desc">Rascunho = preparada no app, ainda não emitida no sistema oficial. Emitida = já autorizada no governo, com PDF/XML anexados aqui.</p>
+            <div id="notasList"></div>
+            <div id="notasEmpty" class="empty" hidden>
+              <strong>Nenhuma nota ainda</strong>
+              Prepare a primeira nota a partir de uma venda (botão “Emitir nota” em Vendas) ou crie uma nota avulsa pelos botões acima.
             </div>
           </div>
         </section>
@@ -728,6 +877,108 @@
       </div>
     </div>
 
+    <!-- ===================== MODAL NOTA FISCAL ===================== -->
+    <div id="notaModal" class="modal-back" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="notaModalTitle" style="max-width:680px">
+        <h2 id="notaModalTitle">Preparar nota fiscal</h2>
+        <p style="color:var(--muted);font-size:.88rem;margin:-8px 0 14px">O app prepara e guarda. A autorização é feita no sistema oficial do governo — use o botão “Abrir emissor oficial” ao final.</p>
+        <form id="notaForm">
+          <div class="field">
+            <label>Tipo da nota</label>
+            <div class="seg" role="group" aria-label="Tipo da nota">
+              <button type="button" id="notaTypeNfse" aria-pressed="true">NFS-e — Serviço</button>
+              <button type="button" id="notaTypeNfe" aria-pressed="false">NF-e — Produto</button>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="notaEmitente">Emitente (MEI) *</label>
+              <select id="notaEmitente"></select>
+            </div>
+            <div class="field">
+              <label for="notaData">Data *</label>
+              <input id="notaData" type="date" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="notaVenda">Venda vinculada (opcional)</label>
+            <select id="notaVenda"><option value="">Nota avulsa — sem venda vinculada</option></select>
+            <p class="hint">Ao escolher uma venda, cliente, descrição/itens e valor são preenchidos a partir dela. Você pode ajustar antes de salvar.</p>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="notaClienteNome">Cliente — nome / razão social *</label>
+              <input id="notaClienteNome" type="text" required placeholder="Ex.: Maria Silva ou Empresa LTDA" />
+            </div>
+            <div class="field">
+              <label for="notaClienteDoc">Cliente — CPF ou CNPJ *</label>
+              <input id="notaClienteDoc" type="text" inputmode="numeric" required placeholder="Somente números ou com pontos" />
+            </div>
+          </div>
+
+          <div id="notaBlockNfse">
+            <div class="field">
+              <label for="notaDescricao">Descrição do serviço *</label>
+              <textarea id="notaDescricao" rows="3" placeholder="Ex.: Impressão 3D de peças personalizadas sob encomenda"></textarea>
+            </div>
+            <div class="field">
+              <label for="notaValor">Valor do serviço (R$) *</label>
+              <input id="notaValor" type="number" step="0.01" min="0" placeholder="0,00" />
+            </div>
+          </div>
+
+          <div id="notaBlockNfe" hidden>
+            <div class="field" style="margin-bottom:8px">
+              <label>Itens da nota (produtos)</label>
+              <div id="notaItens"></div>
+              <button id="notaAddItemBtn" class="btn ghost small" type="button">+ Adicionar item</button>
+              <p class="hint">Informe o NCM quando tiver — ele vem da embalagem, da nota de compra do produto ou da tabela NCM. Sem NCM a SEFAZ pode rejeitar a NF-e.</p>
+            </div>
+            <div class="calc-box"><div class="line total"><span>Total da NF-e</span><span id="notaTotalNfe" class="mono">R$ 0,00</span></div></div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="notaStatus">Status</label>
+              <select id="notaStatus">
+                <option value="rascunho">Rascunho — só preparada no app</option>
+                <option value="emitida">Emitida — já autorizada no sistema oficial</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="notaNumero">Número da nota (após emitir)</label>
+              <input id="notaNumero" type="text" placeholder="Ex.: 123" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="notaChave">Chave de acesso (44 dígitos, NF-e — após emitir)</label>
+            <input id="notaChave" type="text" inputmode="numeric" placeholder="Opcional — cole a chave da nota emitida" />
+          </div>
+
+          <div class="field">
+            <label>Anexos da nota emitida (guardados junto aos dados, no Drive)</label>
+            <div id="notaAnexos"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button id="notaAnexoPdfBtn" class="btn ghost small" type="button">Anexar PDF</button>
+              <button id="notaAnexoXmlBtn" class="btn ghost small" type="button">Anexar XML</button>
+            </div>
+            <input id="notaPdfFile" type="file" accept=".pdf,application/pdf" hidden />
+            <input id="notaXmlFile" type="file" accept=".xml,text/xml,application/xml" hidden />
+            <p class="hint">Baixe o PDF e o XML no sistema oficial logo após emitir e anexe aqui. Arquivos muito grandes podem não caber no aparelho — prefira o PDF gerado pelo emissor.</p>
+          </div>
+
+          <div class="alert-box infobox" id="notaOfficialHint" style="margin-top:4px"></div>
+
+          <div class="modal-actions">
+            <button id="deleteNotaBtn" class="btn danger" type="button" hidden>Excluir</button>
+            <button class="btn ghost" type="button" id="cancelNotaBtn">Cancelar</button>
+            <button class="btn ghost" type="button" id="notaOpenOfficialBtn">Abrir emissor oficial</button>
+            <button class="btn primary" type="submit">Salvar nota</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- ===================== MODAL CONFIRMAR ===================== -->
     <div id="confirmModal" class="modal-back" hidden>
       <div class="modal" role="dialog" aria-modal="true" style="max-width:440px">
@@ -764,6 +1015,56 @@
       loss: 15, packaging: 1.5, margin: 1.5, rounding: 5
     };
 
+    var DOC_DEFS = [
+      { key: "nfse_cnpj", grupo: "nfse", titulo: "CNPJ ativo", desc: "MEI aberto e CNPJ em situação ativa na Receita Federal.", notaLabel: "Anotação (ex.: data de abertura do MEI)", notaPh: "Ex.: aberto em…" },
+      { key: "nfse_govbr", grupo: "nfse", titulo: "Conta gov.br nível prata ou ouro", desc: "A conta gov.br de quem emite precisa ser prata ou ouro para acessar o Emissor Nacional.", notaLabel: "Anotação (ex.: nível atual da conta)", notaPh: "Ex.: conta ouro, e-mail…" },
+      { key: "nfse_cadastro", grupo: "nfse", titulo: "Cadastro no Emissor Nacional", desc: "Primeiro acesso em gov.br/nfse: completar o cadastro do MEI, com atividade/serviço e município.", notaLabel: "Anotação (ex.: município e serviço cadastrado)", notaPh: "Ex.: Goiânia — impressão sob encomenda" },
+      { key: "nfe_ie", grupo: "nfe", titulo: "Inscrição estadual (CCE) — Goiás", desc: "Cadastro de Contribuintes do Estado (CCE) ativo na Secretaria da Economia de Goiás. Sem ele não há NF-e de produto.", notaLabel: "Nº da inscrição estadual", notaPh: "Digite o número da inscrição estadual" },
+      { key: "nfe_cert", grupo: "nfe", titulo: "Certificado digital e-CNPJ (A1 ou A3)", desc: "Comprado numa certificadora credenciada (A1 é arquivo, vale 1 ano; A3 é cartão/token, vale até 3 anos). É ele que assina a NF-e.", notaLabel: "Tipo e validade do certificado", notaPh: "Ex.: A1 — vence em…" },
+      { key: "nfe_cred", grupo: "nfe", titulo: "Credenciamento no portal NF-e — Economia-GO", desc: "Credenciar o CNPJ como emissor de NF-e no portal da Secretaria da Economia de Goiás.", notaLabel: "Anotação (ex.: data ou protocolo)", notaPh: "Ex.: credenciado em…" },
+      { key: "nfe_dte", grupo: "nfe", titulo: "Adesão ao DT-e", desc: "Domicílio Tributário Eletrônico de Goiás: é por ele que a Economia-GO manda as comunicações oficiais da empresa.", notaLabel: "Anotação (ex.: data da adesão)", notaPh: "Ex.: adesão em…" }
+    ];
+    function defaultDocs() {
+      var d = {};
+      DOC_DEFS.forEach(function (def) { d[def.key] = { done: false, note: "" }; });
+      return d;
+    }
+    function ensureDocs(e) {
+      if (!e.docs || typeof e.docs !== "object") e.docs = defaultDocs();
+      DOC_DEFS.forEach(function (def) {
+        if (!e.docs[def.key] || typeof e.docs[def.key] !== "object") e.docs[def.key] = { done: false, note: "" };
+        if (typeof e.docs[def.key].done !== "boolean") e.docs[def.key].done = !!e.docs[def.key].done;
+        if (typeof e.docs[def.key].note !== "string") e.docs[def.key].note = "";
+      });
+      return e;
+    }
+    function defaultEmitentes() {
+      return [
+        { id: "marco", nomeCurto: "Marco", perfil: "Serviços", razaoSocial: "", cnpj: "", endereco: "", inscricaoEstadual: "", telefone: "", email: "", docs: defaultDocs() },
+        { id: "flavia", nomeCurto: "Flávia", perfil: "Serviços e venda de produtos", razaoSocial: "", cnpj: "", endereco: "", inscricaoEstadual: "", telefone: "", email: "", docs: defaultDocs() }
+      ];
+    }
+    function ensureNotasFields(s) {
+      if (!s) return s;
+      if (!Array.isArray(s.emitentes) || !s.emitentes.length) s.emitentes = defaultEmitentes();
+      else {
+        var defs = defaultEmitentes();
+        defs.forEach(function (d) {
+          var found = s.emitentes.find(function (e) { return e.id === d.id; });
+          if (!found) s.emitentes.push(JSON.parse(JSON.stringify(d)));
+          else {
+            if (!found.nomeCurto) found.nomeCurto = d.nomeCurto;
+            if (!found.perfil) found.perfil = d.perfil;
+            ["razaoSocial", "cnpj", "endereco", "inscricaoEstadual", "telefone", "email"].forEach(function (f) {
+              if (typeof found[f] !== "string") found[f] = "";
+            });
+          }
+        });
+      }
+      s.emitentes.forEach(ensureDocs);
+      if (!Array.isArray(s.notas)) s.notas = [];
+      return s;
+    }
     function blankState() {
       return {
         app: "NVPrint3d",
@@ -771,7 +1072,9 @@
         updatedAt: new Date().toISOString(),
         settings: Object.assign({}, DEFAULT_SETTINGS),
         products: [],
-        sales: []
+        sales: [],
+        emitentes: defaultEmitentes(),
+        notas: []
       };
     }
 
@@ -784,6 +1087,11 @@
     var catalogFilter = "todos";
     var reportPeriod = "mes";
     var pendingNfeItems = [];
+    var notaFilter = "todas";
+    var editingNotaId = null;
+    var editingNotaType = "NFSe";
+    var editingNotaItens = [];
+    var editingNotaAnexos = { pdf: null, xml: null };
 
     function loadLocal() {
       try {
@@ -792,7 +1100,7 @@
         var s = JSON.parse(raw);
         if (!s || !Array.isArray(s.products) || !Array.isArray(s.sales)) return blankState();
         s.settings = Object.assign({}, DEFAULT_SETTINGS, s.settings || {});
-        return s;
+        return ensureNotasFields(s);
       } catch (e) { return blankState(); }
     }
 
@@ -985,7 +1293,7 @@
               var localTime = new Date(state.updatedAt || 0).getTime();
               if (remoteTime >= localTime || state.products.length === 0 && state.sales.length === 0) {
                 remote.settings = Object.assign({}, DEFAULT_SETTINGS, remote.settings || {});
-                state = remote;
+                state = ensureNotasFields(remote);
                 try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch (e) {}
                 self.markSynced();
               }
@@ -1095,10 +1403,11 @@
       document.querySelectorAll(".tab-btn").forEach(function (b) {
         b.setAttribute("aria-selected", b.getAttribute("data-tab") === name ? "true" : "false");
       });
-      ["catalogo", "vendas", "relatorios", "ajustes"].forEach(function (t) {
+      ["catalogo", "vendas", "notas", "relatorios", "ajustes"].forEach(function (t) {
         $("tab-" + t).hidden = t !== name;
       });
       if (name === "vendas") renderSales();
+      if (name === "notas") renderNotas();
       if (name === "relatorios") renderReports();
     }
     document.querySelectorAll(".tab-btn").forEach(function (b) {
@@ -1475,13 +1784,18 @@
       $("statTotal").textContent = money(tAll);
       $("salesEmpty").hidden = state.sales.length !== 0;
       list.innerHTML = state.sales.map(function (s) {
+        var hasNota = (state.notas || []).some(function (n) { return n.vendaId === s.id; });
         return '<div class="sale-item">' +
           '<div class="grow"><div class="nm">' + esc(s.productName) + ' <span style="color:var(--muted);font-weight:600">× ' + s.qty + '</span></div>' +
-          '<div class="meta">' + fmtDate(s.date) + ' • ' + esc(s.fair) + ' • ' + esc(s.channel) + '</div></div>' +
+          '<div class="meta">' + fmtDate(s.date) + ' • ' + esc(s.fair) + ' • ' + esc(s.channel) + (hasNota ? ' • <strong>nota preparada</strong>' : '') + '</div></div>' +
           '<div class="val mono">' + money(s.total) + '</div>' +
+          '<button class="btn ghost small" type="button" data-nota-sale="' + s.id + '">Emitir nota</button>' +
           '<button class="icon-btn danger" type="button" data-del-sale="' + s.id + '" aria-label="Apagar venda">✕</button>' +
         '</div>';
       }).join("");
+      list.querySelectorAll("[data-nota-sale]").forEach(function (b) {
+        b.addEventListener("click", function () { openNotaFromSale(b.getAttribute("data-nota-sale")); });
+      });
       list.querySelectorAll("[data-del-sale]").forEach(function (b) {
         b.addEventListener("click", function () {
           var id = b.getAttribute("data-del-sale");
@@ -1641,6 +1955,413 @@
       toast(added ? added + " item(ns) importados da nota." : "Nada foi importado — confira os preços.");
     });
 
+    /* ============================================================
+       NOTAS FISCAIS — emitentes, documentação, notas, anexos, totais
+       O app prepara e guarda; a autorização é do sistema oficial.
+       ============================================================ */
+    var NFSE_URL = "https://www.gov.br/nfse";
+    var NFE_GO_URL = "https://nfe.sefaz.go.gov.br/";
+    function getEmitente(id) { return (state.emitentes || []).find(function (e) { return e.id === id; }) || null; }
+    function emitenteNome(e) { return e ? (e.razaoSocial || ("MEI — " + e.nomeCurto)) : "—"; }
+    function readiness(e) {
+      ensureDocs(e);
+      var missSe = [], missFe = [];
+      DOC_DEFS.forEach(function (def) {
+        var ok = e.docs[def.key] && e.docs[def.key].done;
+        if (!ok && def.grupo === "nfse") missSe.push(def.titulo);
+        if (!ok && def.grupo === "nfe") missFe.push(def.titulo);
+      });
+      return { nfseReady: missSe.length === 0, nfeReady: missFe.length === 0, missSe: missSe, missFe: missFe };
+    }
+    function harvestEmitenteCard(id) {
+      var e = getEmitente(id);
+      if (!e) return;
+      document.querySelectorAll('[data-emit-field][data-emit="' + id + '"]').forEach(function (inp) {
+        e[inp.getAttribute("data-emit-field")] = inp.value.trim();
+      });
+      document.querySelectorAll('[data-doc-note][data-emit="' + id + '"]').forEach(function (inp) {
+        var k = inp.getAttribute("data-doc-note");
+        if (e.docs[k]) e.docs[k].note = inp.value.trim();
+      });
+    }
+    function renderEmitentes() {
+      var grid = $("emitentesGrid");
+      if (!grid) return;
+      ensureNotasFields(state);
+      grid.innerHTML = state.emitentes.map(function (e) {
+        var r = readiness(e);
+        var summary = [];
+        summary.push(r.nfseReady ? "Pronta para NFS-e" : "Falta documentação para NFS-e");
+        summary.push(r.nfeReady ? "Pronta para NF-e" : "Falta documentação para NF-e");
+        var fields = [
+          ["razaoSocial", "Razão social", "Nome empresarial do MEI"],
+          ["cnpj", "CNPJ", "00.000.000/0001-00"],
+          ["endereco", "Endereço completo", "Rua, nº, bairro, cidade — GO, CEP"],
+          ["inscricaoEstadual", "Inscrição estadual (CCE)", "Se tiver — obrigatória para NF-e"],
+          ["telefone", "Telefone / WhatsApp", "(62) 90000-0000"],
+          ["email", "E-mail", "empresa@exemplo.com"]
+        ];
+        var fieldsHtml = fields.map(function (f) {
+          return '<div class="field"><label>' + f[1] + '</label><input type="text" data-emit="' + e.id + '" data-emit-field="' + f[0] + '" value="' + esc(e[f[0]] || "") + '" placeholder="' + esc(f[2]) + '" autocomplete="off" /></div>';
+        }).join("");
+        function docGroup(grupo, titulo) {
+          var items = DOC_DEFS.filter(function (d) { return d.grupo === grupo; }).map(function (def) {
+            var d = e.docs[def.key];
+            return '<div class="doc-item' + (d.done ? " done" : "") + '">' +
+              '<button type="button" class="doc-toggle" data-doc-toggle="' + def.key + '" data-emit="' + e.id + '" aria-pressed="' + (d.done ? "true" : "false") + '">' +
+                '<span class="box">✓</span><span style="flex:1"><b>' + esc(def.titulo) + '</b><span>' + esc(def.desc) + '</span></span>' +
+              '</button>' +
+              '<div class="doc-note"><label>' + esc(def.notaLabel) + '</label>' +
+              '<input type="text" data-emit="' + e.id + '" data-doc-note="' + def.key + '" value="' + esc(d.note || "") + '" placeholder="' + esc(def.notaPh) + '" autocomplete="off" /></div>' +
+            '</div>';
+          }).join("");
+          return '<div class="doc-group-title">' + titulo + '</div>' + items;
+        }
+        return '<div class="emit-card">' +
+          '<h3>MEI — ' + esc(e.nomeCurto) + '</h3>' +
+          '<p class="sub2">' + esc(e.perfil) + '</p>' +
+          '<div class="ready-row">' +
+            '<span class="ready-badge ' + (r.nfseReady ? "ok-teal" : "miss") + '">' + (r.nfseReady ? "✓ Pronta para NFS-e" : "NFS-e: falta documentação") + '</span>' +
+            '<span class="ready-badge ' + (r.nfeReady ? "ok" : "miss") + '">' + (r.nfeReady ? "✓ Pronta para NF-e" : "NF-e: falta documentação") + '</span>' +
+          '</div>' +
+          '<div class="ready-summary">' + esc(summary.join(" • ")) +
+            (!r.nfseReady ? '<br><span style="color:var(--muted);font-weight:600">Falta p/ NFS-e: ' + esc(r.missSe.join("; ")) + '</span>' : "") +
+            (!r.nfeReady ? '<br><span style="color:var(--muted);font-weight:600">Falta p/ NF-e: ' + esc(r.missFe.join("; ")) + '</span>' : "") +
+          '</div>' +
+          '<div class="emit-fields">' + fieldsHtml + '</div>' +
+          '<div class="doc-section"><h4>Documentação necessária</h4>' +
+          '<p class="dsub">Toque no quadrado para marcar o que esta empresa já tem. Use o campo de cada item para anotar número, validade ou data — tudo começa vazio, preencha com os dados reais.</p>' +
+          docGroup("nfse", "Para NFS-e — serviços") +
+          docGroup("nfe", "Para NF-e — produtos (Goiás)") +
+          '</div>' +
+          '<button class="btn primary block" type="button" data-save-emit="' + e.id + '" style="margin-top:12px">Salvar dados de ' + esc(e.nomeCurto) + '</button>' +
+        '</div>';
+      }).join("");
+      grid.querySelectorAll("[data-save-emit]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var id = b.getAttribute("data-save-emit");
+          harvestEmitenteCard(id);
+          persist(); renderNotas();
+          var e = getEmitente(id);
+          toast("Dados de " + (e ? e.nomeCurto : "emitente") + " salvos.");
+        });
+      });
+      grid.querySelectorAll("[data-doc-toggle]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var id = b.getAttribute("data-emit");
+          var key = b.getAttribute("data-doc-toggle");
+          harvestEmitenteCard(id);
+          var e = getEmitente(id);
+          if (e && e.docs[key]) e.docs[key].done = !e.docs[key].done;
+          persist(); renderNotas();
+        });
+      });
+    }
+
+    function notaValor(n) {
+      if (n.tipo === "NFSe") return num(n.valor);
+      return (n.itens || []).reduce(function (a, it) { return a + num(it.qtd) * num(it.valorUnit); }, 0) || num(n.valor);
+    }
+    function renderNotas() {
+      if (!$("notasList")) return;
+      ensureNotasFields(state);
+      renderEmitentes();
+      var today = todayStr(), month = today.slice(0, 7), year = today.slice(0, 4);
+      var totMonth = 0, totYear = 0;
+      state.notas.forEach(function (n) {
+        if (n.status !== "emitida") return;
+        if ((n.data || "").slice(0, 7) === month) totMonth += notaValor(n);
+        if ((n.data || "").slice(0, 4) === year) totYear += notaValor(n);
+      });
+      $("nfStatMonth").textContent = money(totMonth);
+      $("nfStatYear").textContent = money(totYear);
+      // Totais por mês
+      var groups = {};
+      state.notas.forEach(function (n) {
+        if (n.status !== "emitida") return;
+        var mk = (n.data || "").slice(0, 7) || "sem-data";
+        var key = mk + "|" + n.emitenteId;
+        if (!groups[key]) groups[key] = { mes: mk, emitenteId: n.emitenteId, nfse: 0, nfe: 0, qtd: 0 };
+        if (n.tipo === "NFSe") groups[key].nfse += notaValor(n); else groups[key].nfe += notaValor(n);
+        groups[key].qtd++;
+      });
+      var rows = Object.keys(groups).map(function (k) { return groups[k]; }).sort(function (a, b) { return b.mes.localeCompare(a.mes); });
+      var monthNames = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+      function mesLabel(mk) {
+        var p = mk.split("-");
+        if (p.length !== 2) return mk;
+        var mi = parseInt(p[1], 10) - 1;
+        return (monthNames[mi] || p[1]) + "/" + p[0];
+      }
+      $("nfTotals").innerHTML = rows.length ?
+        '<table class="tot-table"><thead><tr><th>Mês</th><th>Emitente</th><th class="r hide-m">NFS-e</th><th class="r hide-m">NF-e</th><th class="r">Total</th></tr></thead><tbody>' +
+        rows.map(function (g) {
+          var e = getEmitente(g.emitenteId);
+          return '<tr><td><strong>' + esc(mesLabel(g.mes)) + '</strong><br><span style="color:var(--muted);font-size:.8rem">' + g.qtd + ' nota(s) emitida(s)</span></td>' +
+            '<td>' + esc(e ? e.nomeCurto : "—") + '</td>' +
+            '<td class="r mono hide-m">' + money(g.nfse) + '</td><td class="r mono hide-m">' + money(g.nfe) + '</td>' +
+            '<td class="r mono"><strong>' + money(g.nfse + g.nfe) + '</strong></td></tr>';
+        }).join("") + '</tbody></table>' +
+        '<p class="kbd-note" style="margin-top:10px">Total do ano (' + esc(year) + ') em notas emitidas: <strong>' + money(totYear) + '</strong> — confira com o limite e a receita da declaração anual do MEI.</p>'
+        : '<p class="desc" style="margin:0">Nenhuma nota emitida ainda. Quando uma nota for marcada como emitida, o total do mês aparece aqui.</p>';
+      // Lista
+      var list = state.notas.filter(function (n) {
+        if (notaFilter === "todas") return true;
+        if (notaFilter === "NFSe" || notaFilter === "NFe") return n.tipo === notaFilter;
+        return n.status === notaFilter;
+      });
+      $("notasEmpty").hidden = state.notas.length !== 0;
+      $("notasList").innerHTML = list.length ? list.map(function (n) {
+        var e = getEmitente(n.emitenteId);
+        var detalhes = n.tipo === "NFSe" ? (n.descricao || "") :
+          (n.itens || []).map(function (it) { return esc(it.descricao) + (it.ncm ? " (NCM " + esc(it.ncm) + ")" : "") + " × " + it.qtd; }).join("; ");
+        var anexosHtml = "";
+        if (n.anexos && (n.anexos.pdf || n.anexos.xml)) {
+          anexosHtml = '<div style="margin-top:8px">' +
+            (n.anexos.pdf ? '<div class="anexo-chip"><span>📄 PDF</span><span class="grow">' + esc(n.anexos.pdf.name) + '</span><a href="' + n.anexos.pdf.data + '" download="' + esc(n.anexos.pdf.name) + '">Baixar</a></div>' : "") +
+            (n.anexos.xml ? '<div class="anexo-chip"><span>📄 XML</span><span class="grow">' + esc(n.anexos.xml.name) + '</span><a href="' + n.anexos.xml.data + '" download="' + esc(n.anexos.xml.name) + '">Baixar</a></div>' : "") +
+          '</div>';
+        }
+        return '<div class="nf-item">' +
+          '<div class="nf-item-head"><span class="nf-badge ' + (n.tipo === "NFSe" ? "nfse" : "nfe") + '">' + (n.tipo === "NFSe" ? "NFS-e • SERVIÇO" : "NF-e • PRODUTO") + '</span>' +
+          '<span class="nf-status ' + esc(n.status) + '">' + (n.status === "emitida" ? "EMITIDA" : "RASCUNHO") + '</span>' +
+          '<span class="nm">' + esc(n.clienteNome || "Cliente") + '</span></div>' +
+          '<div class="nf-meta">' + esc(n.clienteDoc || "") + ' • ' + fmtDate(n.data) + ' • Emitente: ' + esc(e ? e.nomeCurto : "—") + (n.numero ? ' • Nº ' + esc(n.numero) : "") + (n.chave ? '<br>Chave: <span class="mono">' + esc(n.chave) + '</span>' : "") + (detalhes ? '<br>' + detalhes : "") + (n.vendaId ? '<br>Nota vinculada a uma venda registrada.' : '<br>Nota avulsa.') + '</div>' +
+          '<div style="font-weight:800;font-size:1.08rem;margin-top:5px" class="mono">' + money(notaValor(n)) + '</div>' +
+          anexosHtml +
+          '<div class="nf-actions">' +
+            '<button class="btn ghost small" type="button" data-edit-nota="' + n.id + '">Editar / anexar</button>' +
+            '<button class="btn ghost small" type="button" data-open-nota="' + n.id + '">Abrir emissor oficial</button>' +
+            (n.status !== "emitida" ? '<button class="btn primary small" type="button" data-emit-nota="' + n.id + '">Marcar emitida</button>' : "") +
+            '<button class="btn danger small" type="button" data-del-nota="' + n.id + '">Excluir</button>' +
+          '</div></div>';
+      }).join("") : (state.notas.length ? '<p class="desc" style="margin:0">Nenhuma nota neste filtro.</p>' : "");
+      $("notasList").querySelectorAll("[data-edit-nota]").forEach(function (b) { b.addEventListener("click", function () { openNota(b.getAttribute("data-edit-nota")); }); });
+      $("notasList").querySelectorAll("[data-open-nota]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var n = state.notas.find(function (x) { return x.id === b.getAttribute("data-open-nota"); });
+          window.open(n && n.tipo === "NFe" ? NFE_GO_URL : NFSE_URL, "_blank", "noopener");
+        });
+      });
+      $("notasList").querySelectorAll("[data-emit-nota]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var n = state.notas.find(function (x) { return x.id === b.getAttribute("data-emit-nota"); });
+          if (n) { n.status = "emitida"; persist(); renderNotas(); renderSales(); toast("Nota marcada como emitida."); }
+        });
+      });
+      $("notasList").querySelectorAll("[data-del-nota]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var id = b.getAttribute("data-del-nota");
+          askConfirm("Excluir esta nota?", "A nota sai da lista e dos totais. Os anexos guardados nela também são apagados deste cadastro.", function () {
+            state.notas = state.notas.filter(function (x) { return x.id !== id; });
+            persist(); renderNotas(); renderSales();
+            toast("Nota excluída.");
+          });
+        });
+      });
+    }
+    document.querySelectorAll("[data-nf-filter]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        notaFilter = b.getAttribute("data-nf-filter");
+        document.querySelectorAll("[data-nf-filter]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderNotas();
+      });
+    });
+
+    /* ---------- modal da nota ---------- */
+    function setNotaType(t) {
+      editingNotaType = t;
+      $("notaTypeNfse").setAttribute("aria-pressed", t === "NFSe" ? "true" : "false");
+      $("notaTypeNfe").setAttribute("aria-pressed", t === "NFe" ? "true" : "false");
+      $("notaBlockNfse").hidden = t !== "NFSe";
+      $("notaBlockNfe").hidden = t !== "NFe";
+      $("notaOfficialHint").innerHTML = t === "NFSe"
+        ? "<strong>NFS-e: autorização no Emissor Nacional</strong>Emita de graça em gov.br/nfse com login gov.br (sem certificado digital). Depois volte aqui, mude o status para “Emitida” e anexe o PDF/XML."
+        : "<strong>NF-e: autorização na Economia-GO</strong>Emita no portal NF-e da Secretaria da Economia de Goiás (modelo 55). Confira antes a “Documentação necessária” do emitente. Lembrete: nota avulsa (NFA-e) não serve para MEI em Goiás.";
+      updateNotaTotal();
+    }
+    $("notaTypeNfse").addEventListener("click", function () { setNotaType("NFSe"); });
+    $("notaTypeNfe").addEventListener("click", function () { setNotaType("NFe"); });
+    function renderNotaItens() {
+      $("notaItens").innerHTML = editingNotaItens.map(function (it, i) {
+        return '<div class="nota-item-row">' +
+          '<div class="nota-item-grid"><div class="full-m"><label>Produto / descrição</label><input type="text" data-ni="descricao" data-i="' + i + '" value="' + esc(it.descricao) + '" placeholder="Ex.: Dragão articulado" /></div>' +
+          '<div><label>NCM (se tiver)</label><input type="text" inputmode="numeric" data-ni="ncm" data-i="' + i + '" value="' + esc(it.ncm) + '" placeholder="Ex.: 95030099" /></div></div>' +
+          '<div class="nota-item-grid2"><div><label>Qtd.</label><input type="number" step="1" min="1" data-ni="qtd" data-i="' + i + '" value="' + it.qtd + '" /></div>' +
+          '<div><label>Valor unit. (R$)</label><input type="number" step="0.01" min="0" data-ni="valorUnit" data-i="' + i + '" value="' + it.valorUnit + '" /></div>' +
+          '<div><label>&nbsp;</label><button class="btn danger small" type="button" data-ni-del="' + i + '">Remover item</button></div></div>' +
+        '</div>';
+      }).join("");
+      $("notaItens").querySelectorAll("[data-ni]").forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          var it = editingNotaItens[parseInt(inp.getAttribute("data-i"), 10)];
+          var f = inp.getAttribute("data-ni");
+          it[f] = (f === "descricao" || f === "ncm") ? inp.value : num(inp.value);
+          updateNotaTotal();
+        });
+      });
+      $("notaItens").querySelectorAll("[data-ni-del]").forEach(function (b) {
+        b.addEventListener("click", function () { editingNotaItens.splice(parseInt(b.getAttribute("data-ni-del"), 10), 1); renderNotaItens(); updateNotaTotal(); });
+      });
+    }
+    function updateNotaTotal() {
+      var tot = editingNotaItens.reduce(function (a, it) { return a + num(it.qtd) * num(it.valorUnit); }, 0);
+      $("notaTotalNfe").textContent = money(tot);
+    }
+    $("notaAddItemBtn").addEventListener("click", function () { editingNotaItens.push({ descricao: "", ncm: "", qtd: 1, valorUnit: 0 }); renderNotaItens(); });
+    function renderNotaAnexos() {
+      var html = "";
+      [["pdf", "PDF da nota"], ["xml", "XML da nota"]].forEach(function (pair) {
+        var a = editingNotaAnexos[pair[0]];
+        if (a) html += '<div class="anexo-chip"><span>' + pair[1] + '</span><span class="grow">' + esc(a.name) + '</span><a href="' + a.data + '" download="' + esc(a.name) + '">Baixar</a><button class="btn danger small" type="button" data-anexo-del="' + pair[0] + '">Remover</button></div>';
+      });
+      $("notaAnexos").innerHTML = html || '<p class="hint" style="margin:0 0 8px">Nenhum anexo ainda. Anexe depois de emitir no sistema oficial.</p>';
+      $("notaAnexos").querySelectorAll("[data-anexo-del]").forEach(function (b) {
+        b.addEventListener("click", function () { editingNotaAnexos[b.getAttribute("data-anexo-del")] = null; renderNotaAnexos(); });
+      });
+    }
+    function readFileData(file, cb) {
+      var r = new FileReader();
+      r.onload = function () { cb(String(r.result)); };
+      r.onerror = function () { toast("Não consegui ler o arquivo."); };
+      r.readAsDataURL(file);
+    }
+    $("notaAnexoPdfBtn").addEventListener("click", function () { $("notaPdfFile").click(); });
+    $("notaAnexoXmlBtn").addEventListener("click", function () { $("notaXmlFile").click(); });
+    $("notaPdfFile").addEventListener("change", function () {
+      var f = ($("notaPdfFile").files || [])[0]; $("notaPdfFile").value = "";
+      if (!f) return;
+      readFileData(f, function (d) { editingNotaAnexos.pdf = { name: f.name, data: d }; renderNotaAnexos(); toast("PDF anexado (salve a nota para guardar)."); });
+    });
+    $("notaXmlFile").addEventListener("change", function () {
+      var f = ($("notaXmlFile").files || [])[0]; $("notaXmlFile").value = "";
+      if (!f) return;
+      readFileData(f, function (d) { editingNotaAnexos.xml = { name: f.name, data: d }; renderNotaAnexos(); toast("XML anexado (salve a nota para guardar)."); });
+    });
+    function fillNotaSelects(selectedVenda) {
+      $("notaEmitente").innerHTML = state.emitentes.map(function (e) {
+        return '<option value="' + e.id + '">' + esc(e.nomeCurto) + ' — ' + esc(e.perfil) + (e.razaoSocial ? " (" + esc(e.razaoSocial) + ")" : "") + '</option>';
+      }).join("");
+      var defEmit = sessionEmail === "nv.papelariapresentes@gmail.com" ? "flavia" : "marco";
+      if (getEmitente(defEmit)) $("notaEmitente").value = defEmit;
+      $("notaVenda").innerHTML = '<option value="">Nota avulsa — sem venda vinculada</option>' + state.sales.map(function (s) {
+        return '<option value="' + s.id + '"' + (s.id === selectedVenda ? " selected" : "") + '>' + esc(s.productName) + ' × ' + s.qty + ' — ' + money(s.total) + ' (' + fmtDate(s.date) + ')</option>';
+      }).join("");
+    }
+    function applyVendaToNota(saleId) {
+      var s = state.sales.find(function (x) { return x.id === saleId; });
+      if (!s) return;
+      $("notaData").value = s.date || todayStr();
+      if (editingNotaType === "NFSe") {
+        $("notaDescricao").value = s.productName;
+        $("notaValor").value = s.total;
+      } else {
+        var prod = state.products.find(function (p) { return p.id === s.productId; });
+        editingNotaItens = [{ descricao: s.productName, ncm: (prod && prod.ncm) ? prod.ncm : "", qtd: s.qty || 1, valorUnit: s.unitPrice || s.total }];
+        renderNotaItens(); updateNotaTotal();
+      }
+    }
+    $("notaVenda").addEventListener("change", function () { if ($("notaVenda").value) applyVendaToNota($("notaVenda").value); });
+    function openNota(id, preset) {
+      ensureNotasFields(state);
+      var n = id ? state.notas.find(function (x) { return x.id === id; }) : null;
+      editingNotaId = n ? n.id : null;
+      editingNotaItens = n && n.itens ? JSON.parse(JSON.stringify(n.itens)) : [{ descricao: "", ncm: "", qtd: 1, valorUnit: 0 }];
+      editingNotaAnexos = n && n.anexos ? JSON.parse(JSON.stringify(n.anexos)) : { pdf: null, xml: null };
+      $("notaModalTitle").textContent = n ? "Editar nota fiscal" : "Preparar nota fiscal";
+      $("deleteNotaBtn").hidden = !n;
+      fillNotaSelects(n ? n.vendaId : (preset && preset.vendaId) || "");
+      if (n) {
+        $("notaEmitente").value = n.emitenteId || $("notaEmitente").value;
+        $("notaData").value = n.data || todayStr();
+        $("notaClienteNome").value = n.clienteNome || "";
+        $("notaClienteDoc").value = n.clienteDoc || "";
+        $("notaDescricao").value = n.descricao || "";
+        $("notaValor").value = n.valor || "";
+        $("notaStatus").value = n.status || "rascunho";
+        $("notaNumero").value = n.numero || "";
+        $("notaChave").value = n.chave || "";
+        setNotaType(n.tipo || "NFSe");
+      } else {
+        $("notaData").value = todayStr();
+        $("notaClienteNome").value = ""; $("notaClienteDoc").value = "";
+        $("notaDescricao").value = ""; $("notaValor").value = "";
+        $("notaStatus").value = "rascunho"; $("notaNumero").value = ""; $("notaChave").value = "";
+        setNotaType((preset && preset.tipo) || "NFSe");
+        if (preset && preset.vendaId) applyVendaToNota(preset.vendaId);
+      }
+      renderNotaItens(); renderNotaAnexos(); updateNotaTotal();
+      $("notaModal").hidden = false;
+    }
+    function openNotaFromSale(saleId) {
+      var s = state.sales.find(function (x) { return x.id === saleId; });
+      if (!s) return;
+      var existing = (state.notas || []).find(function (n) { return n.vendaId === saleId; });
+      if (existing) { switchTab("notas"); openNota(existing.id); toast("Esta venda já tem uma nota preparada — abrindo ela."); return; }
+      var prod = state.products.find(function (p) { return p.id === s.productId; });
+      var tipo = prod && prod.type === "outro" ? "NFe" : "NFSe";
+      switchTab("notas");
+      openNota(null, { vendaId: saleId, tipo: tipo });
+    }
+    $("newNotaNfseBtn").addEventListener("click", function () { openNota(null, { tipo: "NFSe" }); });
+    $("newNotaNfeBtn").addEventListener("click", function () { openNota(null, { tipo: "NFe" }); });
+    $("cancelNotaBtn").addEventListener("click", function () { $("notaModal").hidden = true; });
+    $("notaOpenOfficialBtn").addEventListener("click", function () { window.open(editingNotaType === "NFe" ? NFE_GO_URL : NFSE_URL, "_blank", "noopener"); });
+    $("deleteNotaBtn").addEventListener("click", function () {
+      if (!editingNotaId) return;
+      askConfirm("Excluir esta nota?", "A nota e os anexos guardados nela saem do cadastro.", function () {
+        state.notas = state.notas.filter(function (x) { return x.id !== editingNotaId; });
+        persist(); $("notaModal").hidden = true; renderNotas(); renderSales();
+        toast("Nota excluída.");
+      });
+    });
+    $("notaForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var clienteNome = $("notaClienteNome").value.trim();
+      var clienteDoc = $("notaClienteDoc").value.trim();
+      if (!clienteNome) { toast("Informe o nome do cliente."); return; }
+      if (!clienteDoc) { toast("Informe o CPF ou CNPJ do cliente."); return; }
+      var valorTotal = 0, descricao = "", itens = [];
+      if (editingNotaType === "NFSe") {
+        descricao = $("notaDescricao").value.trim();
+        valorTotal = num($("notaValor").value);
+        if (!descricao) { toast("Descreva o serviço prestado."); return; }
+        if (valorTotal <= 0) { toast("Informe o valor do serviço."); return; }
+      } else {
+        itens = editingNotaItens.filter(function (it) { return (it.descricao || "").trim(); });
+        if (!itens.length) { toast("Adicione pelo menos um item (produto) à NF-e."); return; }
+        valorTotal = itens.reduce(function (a, it) { return a + num(it.qtd) * num(it.valorUnit); }, 0);
+        if (valorTotal <= 0) { toast("Confira quantidade e valor dos itens da NF-e."); return; }
+      }
+      var data = {
+        tipo: editingNotaType,
+        emitenteId: $("notaEmitente").value,
+        vendaId: $("notaVenda").value || "",
+        clienteNome: clienteNome,
+        clienteDoc: clienteDoc,
+        descricao: descricao,
+        itens: itens,
+        valor: Math.round(valorTotal * 100) / 100,
+        data: $("notaData").value || todayStr(),
+        status: $("notaStatus").value,
+        numero: $("notaNumero").value.trim(),
+        chave: $("notaChave").value.trim(),
+        anexos: editingNotaAnexos
+      };
+      if (editingNotaId) {
+        var ex = state.notas.find(function (x) { return x.id === editingNotaId; });
+        Object.assign(ex, data);
+        toast("Nota atualizada.");
+      } else {
+        data.id = uid(); data.createdAt = new Date().toISOString();
+        state.notas.unshift(data);
+        toast(data.status === "emitida" ? "Nota salva como emitida." : "Nota salva como rascunho. Emita no sistema oficial e depois marque como emitida.");
+      }
+      persist();
+      $("notaModal").hidden = true;
+      renderNotas(); renderSales();
+    });
+
     /* ---------- ajustes ---------- */
     function fillSettingsForm() {
       var s = state.settings;
@@ -1705,7 +2426,7 @@
           if (!data || !Array.isArray(data.products) || !Array.isArray(data.sales)) throw new Error("formato");
           askConfirm("Importar backup?", "Os dados atuais deste aparelho serão substituídos pelos do arquivo (" + data.products.length + " produtos, " + data.sales.length + " vendas).", function () {
             data.settings = Object.assign({}, DEFAULT_SETTINGS, data.settings || {});
-            state = data;
+            state = ensureNotasFields(data);
             persist(); fillSettingsForm(); renderAll();
             toast("Backup importado com sucesso.");
           });
@@ -1746,6 +2467,7 @@
       renderCatalog();
       renderSales();
       renderReports();
+      renderNotas();
     }
 
     /* ---------- início ---------- */
