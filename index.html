@@ -1,0 +1,1759 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>NVPrint3d App com Link</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #eef2ec;
+        --surface: #ffffff;
+        --surface-2: #e3eae0;
+        --ink: #10160f;
+        --muted: #5a6656;
+        --line: #d3dcd0;
+        --lime: #65a30d;
+        --lime-strong: #4d7c0f;
+        --lime-soft: #eef7dc;
+        --teal: #0f766e;
+        --teal-soft: #dcf2ef;
+        --danger: #b91c1c;
+        --danger-soft: #fde8e8;
+        --warn: #b45309;
+        --shadow: 0 10px 30px rgba(16, 22, 15, .10);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0f0a;
+          --surface: #151a14;
+          --surface-2: #1e261d;
+          --ink: #eef4ea;
+          --muted: #9dab97;
+          --line: #2c382a;
+          --lime: #a3e635;
+          --lime-strong: #bef264;
+          --lime-soft: #243310;
+          --teal: #2dd4bf;
+          --teal-soft: #0d2f2a;
+          --danger: #f87171;
+          --danger-soft: #3a1515;
+          --warn: #fbbf24;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.45;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      button { font: inherit; cursor: pointer; }
+      input, select, textarea { font: inherit; color: var(--ink); }
+      [hidden] { display: none !important; }
+
+      /* ---------- Login ---------- */
+      .login-wrap {
+        min-height: 100dvh;
+        display: flex; align-items: center; justify-content: center;
+        padding: 24px 16px;
+        background:
+          radial-gradient(600px 300px at 15% 0%, var(--lime-soft), transparent 70%),
+          radial-gradient(700px 340px at 90% 100%, var(--teal-soft), transparent 70%),
+          var(--bg);
+      }
+      .login-card {
+        width: 100%; max-width: 420px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: 32px 26px 26px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand-mark {
+        width: 46px; height: 46px; border-radius: 12px; flex: none;
+        background: var(--ink); color: var(--lime);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .brand-mark svg { width: 28px; height: 28px; }
+      .brand h1 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; }
+      .brand h1 span { color: var(--lime-strong); }
+      .login-card p.sub { margin: 14px 0 20px; color: var(--muted); font-size: .95rem; }
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-weight: 600; font-size: .88rem; margin-bottom: 6px; }
+      .field input, .field select, .field textarea {
+        width: 100%; padding: 10px 12px;
+        border: 1.5px solid var(--line); border-radius: 10px;
+        background: var(--surface); min-height: 2.75rem;
+      }
+      .field input:focus, .field select:focus, .field textarea:focus {
+        outline: 2px solid var(--lime); outline-offset: 1px; border-color: var(--lime);
+      }
+      .field .hint { font-size: .8rem; color: var(--muted); margin-top: 5px; }
+      .form-error {
+        background: var(--danger-soft); color: var(--danger);
+        border-radius: 10px; padding: 10px 12px; font-size: .9rem; font-weight: 600;
+        margin-bottom: 14px;
+      }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 0; border-radius: 11px; padding: 10px 18px;
+        font-weight: 700; font-size: .95rem; min-height: 2.75rem;
+        background: var(--surface-2); color: var(--ink);
+        transition: transform .08s ease, filter .15s ease;
+      }
+      .btn:active { transform: scale(.98); }
+      .btn.primary { background: var(--lime); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .btn.primary { color: #10160f; } }
+      .btn.primary:hover { filter: brightness(1.07); }
+      .btn.teal { background: var(--teal); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn.teal { color: #06231f; } }
+      .btn.ghost { background: transparent; border: 1.5px solid var(--line); }
+      .btn.danger { background: var(--danger-soft); color: var(--danger); }
+      .btn.small { min-height: 2.25rem; padding: 6px 12px; font-size: .85rem; border-radius: 9px; }
+      .btn.block { width: 100%; }
+      .btn:disabled { opacity: .5; cursor: not-allowed; }
+      .login-note { margin-top: 16px; font-size: .82rem; color: var(--muted); text-align: center; }
+
+      /* ---------- App shell ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in {
+        max-width: 1180px; margin: 0 auto; padding: 8px 16px;
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      }
+      .sync-chip {
+        display: inline-flex; align-items: center; gap: 7px;
+        font-size: .8rem; font-weight: 600;
+        border: 1.5px solid var(--line); border-radius: 999px;
+        padding: 5px 12px; min-height: 2.25rem; background: var(--surface);
+        color: var(--ink);
+      }
+      .sync-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--warn); flex: none; }
+      .sync-chip.ok .sync-dot { background: var(--lime); }
+      .sync-chip.err .sync-dot { background: var(--danger); }
+      .sync-chip.busy .sync-dot { background: var(--teal); animation: pulse 1s infinite; }
+      @keyframes pulse { 50% { opacity: .35; } }
+      .topbar .spacer { flex: 1; }
+      .user-mail { font-size: .85rem; color: var(--muted); font-weight: 600; word-break: break-all; }
+      .tabs {
+        max-width: 1180px; margin: 0 auto; padding: 0 16px;
+        display: flex; gap: 4px;
+      }
+      .tab-btn {
+        border: 0; background: transparent; color: var(--muted);
+        font-weight: 700; font-size: .95rem; padding: 12px 14px; min-height: 2.75rem;
+        border-bottom: 3px solid transparent; border-radius: 8px 8px 0 0;
+      }
+      .tab-btn[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--lime); }
+      main.wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+
+      .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+      .toolbar .grow { flex: 1 1 200px; }
+      .search-box { position: relative; }
+      .search-box input {
+        width: 100%; padding: 10px 12px 10px 38px; min-height: 2.75rem;
+        border: 1.5px solid var(--line); border-radius: 11px; background: var(--surface);
+      }
+      .search-box svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); }
+      .seg { display: inline-flex; background: var(--surface-2); border-radius: 11px; padding: 3px; gap: 2px; }
+      .seg button {
+        border: 0; background: transparent; border-radius: 8px; padding: 7px 13px;
+        font-weight: 700; font-size: .87rem; color: var(--muted); min-height: 2.25rem;
+      }
+      .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+
+      /* ---------- Product grid ---------- */
+      .grid {
+        display: grid; gap: 14px;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      }
+      @media (min-width: 720px) { .grid { grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 18px; } }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+      }
+      .card-photo { position: relative; aspect-ratio: 4 / 3; background: var(--surface-2); overflow: hidden; }
+      .card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .card-photo .no-photo {
+        width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6px;
+        align-items: center; justify-content: center; color: var(--muted);
+        font-weight: 800; font-size: 1.6rem; letter-spacing: -.02em;
+        background:
+          repeating-linear-gradient(45deg, transparent 0 14px, rgba(127,150,120,.10) 14px 15px),
+          var(--surface-2);
+      }
+      .card-photo .no-photo small { font-size: .72rem; font-weight: 600; letter-spacing: .04em; }
+      .photo-nav {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        width: 34px; height: 34px; border-radius: 50%; border: 0;
+        background: rgba(10, 14, 10, .55); color: #fff; font-size: 1.05rem; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .photo-nav.prev { left: 6px; } .photo-nav.next { right: 6px; }
+      .photo-count {
+        position: absolute; right: 8px; bottom: 8px;
+        background: rgba(10, 14, 10, .6); color: #fff;
+        font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 2px 8px;
+      }
+      .type-tag {
+        position: absolute; left: 8px; top: 8px;
+        font-size: .7rem; font-weight: 800; letter-spacing: .03em;
+        border-radius: 999px; padding: 3px 9px;
+      }
+      .type-tag.t3d { background: var(--lime); color: #10160f; }
+      .type-tag.toutro { background: var(--teal); color: #fff; }
+      .card-body { padding: 12px 13px 13px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+      .card-body h3 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.25; }
+      .card-cat { font-size: .78rem; color: var(--muted); font-weight: 600; }
+      .card-price { font-size: 1.2rem; font-weight: 800; margin-top: 2px; }
+      .stock { font-size: .8rem; font-weight: 700; }
+      .stock.ok { color: var(--teal); } .stock.low { color: var(--warn); } .stock.out { color: var(--danger); }
+      .card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+      .card-actions .btn { flex: 1; }
+
+      .empty {
+        border: 2px dashed var(--line); border-radius: var(--radius);
+        padding: 38px 20px; text-align: center; color: var(--muted);
+        background: var(--surface);
+      }
+      .empty strong { color: var(--ink); display: block; font-size: 1.05rem; margin-bottom: 6px; }
+      .empty .btn { margin-top: 14px; }
+
+      /* ---------- Panels / lists ---------- */
+      .panel {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+      }
+      .panel h2 { margin: 0 0 4px; font-size: 1.12rem; font-weight: 800; letter-spacing: -.01em; }
+      .panel .desc { color: var(--muted); font-size: .9rem; margin: 0 0 14px; }
+      .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+      @media (max-width: 560px) { .stat-row { grid-template-columns: 1fr 1fr 1fr; gap: 8px; } .stat b { font-size: 1.02rem !important; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+      .stat span { display: block; font-size: .76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+      .stat b { font-size: 1.35rem; font-weight: 800; }
+      .sale-item, .rank-item {
+        display: flex; gap: 12px; align-items: center;
+        padding: 11px 2px; border-bottom: 1px solid var(--line);
+      }
+      .sale-item:last-child, .rank-item:last-child { border-bottom: 0; }
+      .sale-item .grow, .rank-item .grow { flex: 1; min-width: 0; }
+      .sale-item .nm { font-weight: 700; }
+      .sale-item .meta, .rank-item .meta { font-size: .8rem; color: var(--muted); }
+      .sale-item .val { font-weight: 800; white-space: nowrap; }
+      .icon-btn {
+        border: 0; background: var(--surface-2); color: var(--ink);
+        width: 38px; height: 38px; border-radius: 10px; flex: none;
+        display: inline-flex; align-items: center; justify-content: center; font-size: 1rem;
+      }
+      .icon-btn.danger { background: var(--danger-soft); color: var(--danger); }
+      .bar-row { margin-bottom: 12px; }
+      .bar-row .bar-head { display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; margin-bottom: 5px; }
+      .bar-row .bar-head b { white-space: nowrap; }
+      .bar-track { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 999px; background: var(--lime); }
+      .bar-fill.teal { background: var(--teal); }
+      .rank-num {
+        width: 30px; height: 30px; border-radius: 50%; flex: none;
+        background: var(--lime-soft); color: var(--lime-strong);
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .9rem;
+      }
+
+      /* ---------- Modal ---------- */
+      .modal-back {
+        position: fixed; inset: 0; z-index: 60; background: rgba(8, 12, 8, .55);
+        display: flex; align-items: flex-end; justify-content: center; padding: 0;
+      }
+      @media (min-width: 720px) { .modal-back { align-items: center; padding: 20px; } }
+      .modal {
+        background: var(--surface); width: 100%; max-width: 620px; max-height: 92dvh;
+        overflow-y: auto; border-radius: 20px 20px 0 0; padding: 22px 20px 26px;
+      }
+      @media (min-width: 720px) { .modal { border-radius: 20px; } }
+      .modal h2 { margin: 0 0 16px; font-size: 1.2rem; font-weight: 800; }
+      .modal .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 480px) { .modal .row2 { grid-template-columns: 1fr 1fr; } }
+      .modal-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .modal-actions .btn { flex: 1; }
+      .calc-box {
+        background: var(--lime-soft); border-radius: 12px; padding: 13px 14px; margin: 4px 0 14px;
+        font-size: .92rem;
+      }
+      .calc-box .line { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+      .calc-box .total { border-top: 1px solid var(--line); margin-top: 7px; padding-top: 8px; font-weight: 800; font-size: 1.02rem; }
+      .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 9px; margin-bottom: 6px; }
+      .photo-thumb { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 1; border: 2px solid transparent; }
+      .photo-thumb.main { border-color: var(--lime); }
+      .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .photo-thumb button {
+        position: absolute; border: 0; width: 30px; height: 30px; border-radius: 50%;
+        background: rgba(10,14,10,.62); color: #fff; font-size: .85rem; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .photo-thumb .rm { top: 4px; right: 4px; }
+      .photo-thumb .star { bottom: 4px; left: 4px; }
+      .photo-thumb .star.on { background: var(--lime); color: #10160f; }
+      .photo-thumb .main-label {
+        position: absolute; bottom: 4px; right: 4px; font-size: .62rem; font-weight: 800;
+        background: var(--lime); color: #10160f; border-radius: 6px; padding: 2px 6px;
+      }
+      .barcode-row { display: flex; gap: 8px; } .barcode-row input { flex: 1; }
+      .scanner-video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 4/3; object-fit: cover; }
+      .nfe-item { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+      .nfe-item .nm { font-weight: 700; margin-bottom: 8px; }
+      .nfe-item .row2 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+      .nfe-item label { font-size: .75rem; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px; }
+      .nfe-item input { width: 100%; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--surface); }
+
+      .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (min-width: 720px) { .settings-grid { grid-template-columns: repeat(4, 1fr); } }
+      .status-line { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: .93rem; margin-bottom: 10px; flex-wrap: wrap; }
+      .kbd-note { font-size: .83rem; color: var(--muted); }
+      .access-list { list-style: none; margin: 0; padding: 0; }
+      .access-list li { padding: 9px 2px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .access-list li:last-child { border-bottom: 0; }
+      .pill { font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 3px 9px; background: var(--teal-soft); color: var(--teal); }
+      .pill.owner { background: var(--lime-soft); color: var(--lime-strong); }
+
+      #toast {
+        position: fixed; left: 50%; bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
+        transform: translateX(-50%) translateY(20px);
+        background: var(--ink); color: var(--bg);
+        padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: .92rem;
+        opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+        z-index: 90; max-width: min(92vw, 480px); text-align: center; box-shadow: var(--shadow);
+      }
+      #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; animation: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===================== LOGIN ===================== -->
+    <div id="loginView" class="login-wrap">
+      <div class="login-card">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/></svg>
+          </div>
+          <h1>NV<span>Print3d</span></h1>
+        </div>
+        <p class="sub">Catálogo, preços e vendas das feiras. Entre com o seu e-mail para abrir o app neste aparelho.</p>
+        <div id="loginError" class="form-error" hidden></div>
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginEmail">E-mail</label>
+            <input id="loginEmail" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com" required />
+          </div>
+          <button class="btn primary block" type="submit">Entrar</button>
+        </form>
+        <p class="login-note">O aparelho lembra o seu e-mail. Os dados sincronizam com o Google Drive da conta conectada em Ajustes.</p>
+      </div>
+    </div>
+
+    <!-- ===================== APP ===================== -->
+    <div id="appView" hidden>
+      <div class="topbar">
+        <div class="topbar-in">
+          <button id="syncChip" class="sync-chip" type="button" title="Sincronização com o Google Drive">
+            <span class="sync-dot"></span><span id="syncText">Drive: não conectado</span>
+          </button>
+          <span class="spacer"></span>
+          <span id="userMail" class="user-mail"></span>
+          <button id="logoutBtn" class="btn ghost small" type="button">Sair</button>
+        </div>
+        <nav class="tabs" role="tablist" aria-label="Seções do app">
+          <button class="tab-btn" role="tab" data-tab="catalogo" aria-selected="true">Catálogo</button>
+          <button class="tab-btn" role="tab" data-tab="vendas" aria-selected="false">Vendas</button>
+          <button class="tab-btn" role="tab" data-tab="relatorios" aria-selected="false">Relatórios</button>
+          <button class="tab-btn" role="tab" data-tab="ajustes" aria-selected="false">Ajustes</button>
+        </nav>
+      </div>
+
+      <main class="wrap">
+        <!-- ===== Catálogo ===== -->
+        <section id="tab-catalogo">
+          <div class="toolbar">
+            <div class="search-box grow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="searchInput" type="search" placeholder="Buscar produto ou código de barras…" aria-label="Buscar produto" />
+            </div>
+            <div class="seg" role="group" aria-label="Filtrar por tipo">
+              <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+              <button type="button" data-filter="3d" aria-pressed="false">Impressão 3D</button>
+              <button type="button" data-filter="outro" aria-pressed="false">Outros</button>
+            </div>
+          </div>
+          <div class="toolbar">
+            <button id="newProductBtn" class="btn primary" type="button">+ Novo produto</button>
+            <button id="scanSearchBtn" class="btn ghost" type="button">Ler código de barras</button>
+            <button id="nfeBtn" class="btn ghost" type="button">Importar NF-e (XML)</button>
+            <input id="nfeFile" type="file" accept=".xml,text/xml,application/xml" hidden />
+          </div>
+          <div id="catalogGrid" class="grid"></div>
+          <div id="catalogEmpty" class="empty" hidden>
+            <strong>Nenhum produto cadastrado</strong>
+            Cadastre o primeiro produto — impresso em 3D ou outro item que você vende na feira.
+            <br /><button id="emptyNewBtn" class="btn primary" type="button">+ Cadastrar produto</button>
+          </div>
+          <div id="catalogNoResult" class="empty" hidden>
+            <strong>Nada encontrado</strong>
+            Nenhum produto bate com a busca ou o filtro escolhido.
+          </div>
+        </section>
+
+        <!-- ===== Vendas ===== -->
+        <section id="tab-vendas" hidden>
+          <div class="stat-row">
+            <div class="stat"><span>Hoje</span><b id="statToday" class="mono">R$ 0,00</b></div>
+            <div class="stat"><span>Este mês</span><b id="statMonth" class="mono">R$ 0,00</b></div>
+            <div class="stat"><span>Total vendido</span><b id="statTotal" class="mono">R$ 0,00</b></div>
+          </div>
+          <div class="toolbar">
+            <button id="newSaleBtn" class="btn primary" type="button">+ Registrar venda</button>
+          </div>
+          <div class="panel">
+            <h2>Vendas registradas</h2>
+            <p class="desc">Ao registrar, o estoque do produto baixa automaticamente. Apagar uma venda devolve o item ao estoque.</p>
+            <div id="salesList"></div>
+            <div id="salesEmpty" class="empty" hidden>
+              <strong>Nenhuma venda ainda</strong>
+              Registre a primeira venda da feira.
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Relatórios ===== -->
+        <section id="tab-relatorios" hidden>
+          <div class="toolbar">
+            <div class="seg" role="group" aria-label="Período do relatório">
+              <button type="button" data-period="mes" aria-pressed="true">Este mês</button>
+              <button type="button" data-period="30d" aria-pressed="false">Últimos 30 dias</button>
+              <button type="button" data-period="tudo" aria-pressed="false">Tudo</button>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><span>Receita no período</span><b id="repRevenue" class="mono">R$ 0,00</b></div>
+            <div class="stat"><span>Vendas</span><b id="repCount" class="mono">0</b></div>
+            <div class="stat"><span>Itens vendidos</span><b id="repItems" class="mono">0</b></div>
+          </div>
+          <div class="panel">
+            <h2>Vendas por feira</h2>
+            <p class="desc">Quanto cada feira vendeu no período.</p>
+            <div id="repByFair"></div>
+          </div>
+          <div class="panel">
+            <h2>Vendas por canal</h2>
+            <p class="desc">Presencial na feira, encomenda, Instagram, WhatsApp…</p>
+            <div id="repByChannel"></div>
+          </div>
+          <div class="panel">
+            <h2>Produtos mais vendidos</h2>
+            <p class="desc">Ranking por quantidade vendida no período.</p>
+            <div id="repTop"></div>
+          </div>
+        </section>
+
+        <!-- ===== Ajustes ===== -->
+        <section id="tab-ajustes" hidden>
+          <div class="panel">
+            <h2>Google Drive — sincronização automática</h2>
+            <p class="desc">Com o Drive conectado, cada cadastro, venda ou ajuste é salvo sozinho no arquivo <span class="mono">backup-nvprint3d.json</span>, na pasta <strong>NVPrint3d App</strong> do seu Google Drive — e ao abrir o app, os dados são carregados de lá. Assim o seu celular, o da Flávia e o PC enxergam os mesmos dados.</p>
+            <div class="status-line"><span class="sync-dot" id="driveDot" style="width:10px;height:10px;border-radius:50%;background:var(--warn);display:inline-block"></span><span id="driveStatus">Drive não conectado.</span></div>
+            <div class="field">
+              <label for="driveClientId">ID do cliente Google (OAuth)</label>
+              <input id="driveClientId" type="text" placeholder="ex.: 123456789-abc….apps.googleusercontent.com" autocomplete="off" />
+              <p class="hint">É o código gratuito do Google Cloud Console (APIs e serviços → Credenciais → ID do cliente OAuth, tipo “Aplicativo da Web”, com a origem deste site autorizada). Sem ele, o navegador não tem permissão de falar com o seu Drive. Fica salvo neste aparelho.</p>
+            </div>
+            <div class="modal-actions" style="margin-top:4px">
+              <button id="driveSaveClientBtn" class="btn ghost" type="button">Salvar ID do cliente</button>
+              <button id="driveConnectBtn" class="btn teal" type="button">Conectar com o Google</button>
+              <button id="driveSyncNowBtn" class="btn ghost" type="button">Salvar no Drive agora</button>
+              <button id="driveDisconnectBtn" class="btn danger" type="button">Desconectar</button>
+            </div>
+            <p class="kbd-note" id="driveLastSync"></p>
+          </div>
+
+          <div class="panel">
+            <h2>Precificação — impressão 3D</h2>
+            <p class="desc">Estes valores alimentam o cálculo de preço sugerido dos produtos impressos. Preço sugerido = (material + máquina + montagem) + perda, + embalagem, × margem, arredondado.</p>
+            <form id="settingsForm">
+              <div class="settings-grid">
+                <div class="field"><label for="setPla">PLA (R$/kg)</label><input id="setPla" type="number" step="0.01" min="0" /></div>
+                <div class="field"><label for="setPetg">PETG (R$/kg)</label><input id="setPetg" type="number" step="0.01" min="0" /></div>
+                <div class="field"><label for="setMachine">Máquina (R$/hora)</label><input id="setMachine" type="number" step="0.01" min="0" /></div>
+                <div class="field"><label for="setAssembly">Montagem (R$)</label><input id="setAssembly" type="number" step="0.01" min="0" /></div>
+                <div class="field"><label for="setLoss">Perda (%)</label><input id="setLoss" type="number" step="0.1" min="0" /></div>
+                <div class="field"><label for="setPackaging">Embalagem (R$)</label><input id="setPackaging" type="number" step="0.01" min="0" /></div>
+                <div class="field"><label for="setMargin">Margem (×)</label><input id="setMargin" type="number" step="0.05" min="1" /></div>
+                <div class="field"><label for="setRounding">Arredondar p/ (R$)</label><input id="setRounding" type="number" step="1" min="0" /></div>
+              </div>
+              <button class="btn primary" type="submit">Salvar valores</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h2>Backup manual (reserva)</h2>
+            <p class="desc">Exporta ou importa o arquivo <span class="mono">backup-nvprint3d.json</span> — o mesmo formato usado no Google Drive. Serve para passar os dados de um aparelho para outro sem o Drive, ou guardar uma cópia.</p>
+            <div class="modal-actions" style="margin-top:4px">
+              <button id="exportBtn" class="btn ghost" type="button">Exportar backup</button>
+              <button id="importBtn" class="btn ghost" type="button">Importar backup</button>
+              <input id="importFile" type="file" accept=".json,application/json" hidden />
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Acesso ao app</h2>
+            <p class="desc">Somente estes e-mails entram neste app. Outros e-mails são recusados na tela de entrada.</p>
+            <ul class="access-list">
+              <li><span class="mono">mnvteste@gmail.com</span><span class="pill owner">Dono — Marco</span></li>
+              <li><span class="mono">nv.papelariapresentes@gmail.com</span><span class="pill">Flávia</span></li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h2>Apagar dados deste aparelho</h2>
+            <p class="desc">Apaga produtos, vendas e ajustes salvos só neste aparelho. Se o Drive estiver conectado, salve um backup antes — ao reconectar, o app carrega os dados do Drive de novo.</p>
+            <button id="wipeBtn" class="btn danger" type="button">Apagar tudo deste aparelho</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ===================== MODAL PRODUTO ===================== -->
+    <div id="productModal" class="modal-back" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+        <h2 id="productModalTitle">Novo produto</h2>
+        <form id="productForm">
+          <div class="field">
+            <label>Tipo do produto</label>
+            <div class="seg" role="group" aria-label="Tipo do produto">
+              <button type="button" id="typeBtn3d" aria-pressed="true">Impressão 3D</button>
+              <button type="button" id="typeBtnOutro" aria-pressed="false">Outro produto</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pName">Nome *</label>
+            <input id="pName" type="text" required placeholder="Ex.: Dragão articulado" />
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="pCategory">Categoria</label>
+              <input id="pCategory" type="text" list="catList" placeholder="Ex.: Brinquedos" />
+              <datalist id="catList">
+                <option value="Brinquedos"></option><option value="Decoração"></option>
+                <option value="Personalizados"></option><option value="Utilidades"></option>
+                <option value="Papelaria"></option><option value="Presentes"></option><option value="Outros"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="pStock">Estoque</label>
+              <input id="pStock" type="number" step="1" min="0" value="0" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="pBarcode">Código de barras</label>
+            <div class="barcode-row">
+              <input id="pBarcode" type="text" inputmode="numeric" placeholder="Digite ou leia com a câmera" />
+              <button id="pScanBtn" class="btn ghost" type="button">Ler</button>
+            </div>
+          </div>
+
+          <div id="block3d">
+            <div class="row2">
+              <div class="field">
+                <label for="pMaterial">Material</label>
+                <select id="pMaterial">
+                  <option value="PLA">PLA</option>
+                  <option value="PETG">PETG</option>
+                  <option value="outro">Outro (sem custo de material)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pAssembly">Precisa de montagem?</label>
+                <select id="pAssembly"><option value="nao">Não</option><option value="sim">Sim</option></select>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="pWeight">Peso da peça (g)</label>
+                <input id="pWeight" type="number" step="1" min="0" placeholder="Ex.: 85" />
+              </div>
+              <div class="field">
+                <label for="pHours">Tempo de impressão (h)</label>
+                <input id="pHours" type="number" step="0.1" min="0" placeholder="Ex.: 3,5" />
+              </div>
+            </div>
+            <div class="calc-box" id="calcBox"></div>
+          </div>
+
+          <div id="blockOutro" hidden>
+            <div class="field">
+              <label for="pCost">Custo de compra (R$)</label>
+              <input id="pCost" type="number" step="0.01" min="0" placeholder="Ex.: 12,90" />
+              <p class="hint">Preço sugerido = custo × margem dos Ajustes, arredondado.</p>
+            </div>
+            <div class="calc-box" id="calcBoxOutro"></div>
+          </div>
+
+          <div class="field">
+            <label for="pPrice">Preço de venda (R$) *</label>
+            <input id="pPrice" type="number" step="0.01" min="0" required placeholder="0,00" />
+          </div>
+
+          <div class="field">
+            <label>Fotos do produto (até 10)</label>
+            <div id="photoGrid" class="photo-grid"></div>
+            <button id="addPhotoBtn" class="btn ghost small" type="button">+ Adicionar fotos</button>
+            <input id="photoFile" type="file" accept="image/*" multiple hidden />
+            <p class="hint">Toque na estrela ★ para escolher a foto principal — é ela que aparece no catálogo.</p>
+          </div>
+
+          <div class="modal-actions">
+            <button id="deleteProductBtn" class="btn danger" type="button" hidden>Excluir</button>
+            <button class="btn ghost" type="button" id="cancelProductBtn">Cancelar</button>
+            <button class="btn primary" type="submit">Salvar produto</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===================== MODAL VENDA ===================== -->
+    <div id="saleModal" class="modal-back" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="saleModalTitle">
+        <h2 id="saleModalTitle">Registrar venda</h2>
+        <form id="saleForm">
+          <div class="field">
+            <label for="sProduct">Produto</label>
+            <div class="barcode-row">
+              <select id="sProduct" required></select>
+              <button id="sScanBtn" class="btn ghost" type="button">Ler código</button>
+            </div>
+            <p class="hint" id="sStockHint"></p>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="sQty">Quantidade</label>
+              <input id="sQty" type="number" step="1" min="1" value="1" required />
+            </div>
+            <div class="field">
+              <label for="sPrice">Preço unitário (R$)</label>
+              <input id="sPrice" type="number" step="0.01" min="0" required />
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="sFair">Feira / local</label>
+              <select id="sFair">
+                <option>Feira da Lua — Goiânia (sáb)</option>
+                <option>Feira de Hidrolândia (qua)</option>
+                <option>Feira de Abadia (sex)</option>
+                <option>Loja / balcão</option>
+                <option>Outro local</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sChannel">Canal</label>
+              <select id="sChannel">
+                <option>Presencial na feira</option>
+                <option>Encomenda</option>
+                <option>Instagram / Direct</option>
+                <option>WhatsApp</option>
+                <option>Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sDate">Data</label>
+            <input id="sDate" type="date" required />
+          </div>
+          <div class="calc-box"><div class="line total"><span>Total da venda</span><span id="sTotal" class="mono">R$ 0,00</span></div></div>
+          <div class="modal-actions">
+            <button class="btn ghost" type="button" id="cancelSaleBtn">Cancelar</button>
+            <button class="btn primary" type="submit">Confirmar venda</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===================== MODAL SCANNER ===================== -->
+    <div id="scannerModal" class="modal-back" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="scannerTitle">
+        <h2 id="scannerTitle">Ler código de barras</h2>
+        <video id="scannerVideo" class="scanner-video" playsinline muted></video>
+        <p class="hint" style="margin-top:10px">Aponte a câmera para o código de barras do produto.</p>
+        <div class="field" style="margin-top:12px">
+          <label for="manualCode">Ou digite o código</label>
+          <div class="barcode-row">
+            <input id="manualCode" type="text" inputmode="numeric" placeholder="Ex.: 7891234567890" />
+            <button id="manualCodeBtn" class="btn primary" type="button">Usar código</button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn ghost" type="button" id="closeScannerBtn">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== MODAL NF-e ===================== -->
+    <div id="nfeModal" class="modal-back" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="nfeTitle">
+        <h2 id="nfeTitle">Itens da nota fiscal</h2>
+        <p class="desc" style="color:var(--muted);font-size:.9rem;margin:0 0 14px">Confira os itens lidos do XML da NF-e. O preço sugerido usa o custo da nota × margem dos Ajustes. Ajuste o que precisar e importe — os itens entram como “Outros produtos”.</p>
+        <div id="nfeList"></div>
+        <div class="modal-actions">
+          <button class="btn ghost" type="button" id="cancelNfeBtn">Cancelar</button>
+          <button class="btn primary" type="button" id="importNfeBtn">Importar itens</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== MODAL CONFIRMAR ===================== -->
+    <div id="confirmModal" class="modal-back" hidden>
+      <div class="modal" role="dialog" aria-modal="true" style="max-width:440px">
+        <h2 id="confirmTitle">Confirmar</h2>
+        <p id="confirmText" style="color:var(--muted);margin:0"></p>
+        <div class="modal-actions">
+          <button class="btn ghost" type="button" id="confirmNo">Voltar</button>
+          <button class="btn danger" type="button" id="confirmYes">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+    "use strict";
+    /* ============================================================
+       NVPrint3d App com Link — app pessoal do Marco
+       Dados: salvos neste aparelho + sincronização automática com
+       o Google Drive (pasta "NVPrint3d App", arquivo
+       backup-nvprint3d.json) quando o Drive está conectado.
+       ============================================================ */
+    var ALLOWED_EMAILS = ["mnvteste@gmail.com", "nv.papelariapresentes@gmail.com"];
+    var LS_STATE = "nvprint3d-link-state-v1";
+    var LS_SESSION = "nvprint3d-link-session-v1";
+    var LS_CLIENT = "nvprint3d-link-gclient-v1";
+    var DRIVE_FOLDER = "NVPrint3d App";
+    var DRIVE_FILE = "backup-nvprint3d.json";
+    var DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
+
+    var DEFAULT_SETTINGS = {
+      pla: 120, petg: 80, machine: 5, assembly: 10,
+      loss: 15, packaging: 1.5, margin: 1.5, rounding: 5
+    };
+
+    function blankState() {
+      return {
+        app: "NVPrint3d",
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        settings: Object.assign({}, DEFAULT_SETTINGS),
+        products: [],
+        sales: []
+      };
+    }
+
+    var state = loadLocal();
+    var sessionEmail = localStorage.getItem(LS_SESSION) || "";
+    var editingId = null;
+    var editingPhotos = [];
+    var editingMain = 0;
+    var editingType = "3d";
+    var catalogFilter = "todos";
+    var reportPeriod = "mes";
+    var pendingNfeItems = [];
+
+    function loadLocal() {
+      try {
+        var raw = localStorage.getItem(LS_STATE);
+        if (!raw) return blankState();
+        var s = JSON.parse(raw);
+        if (!s || !Array.isArray(s.products) || !Array.isArray(s.sales)) return blankState();
+        s.settings = Object.assign({}, DEFAULT_SETTINGS, s.settings || {});
+        return s;
+      } catch (e) { return blankState(); }
+    }
+
+    function persist(opts) {
+      state.updatedAt = new Date().toISOString();
+      try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch (e) {
+        toast("Não coube neste aparelho (fotos grandes demais). Os dados seguem na memória.");
+      }
+      if (!opts || !opts.skipDrive) Drive.scheduleSave();
+    }
+
+    /* ---------- utilidades ---------- */
+    function $(id) { return document.getElementById(id); }
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    var brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    function money(v) { return brl.format(Number(v) || 0); }
+    function num(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+    function todayStr() {
+      var d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    function fmtDate(iso) {
+      if (!iso) return "";
+      var p = iso.slice(0, 10).split("-");
+      return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : iso;
+    }
+    var toastTimer = null;
+    function toast(msg) {
+      var t = $("toast"); t.textContent = msg; t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3400);
+    }
+    var confirmCb = null;
+    function askConfirm(title, text, cb) {
+      $("confirmTitle").textContent = title;
+      $("confirmText").textContent = text;
+      confirmCb = cb;
+      $("confirmModal").hidden = false;
+    }
+
+    /* ---------- precificação ---------- */
+    function roundPrice(v) {
+      var step = num(state.settings.rounding);
+      if (step > 0) return Math.round(v / step) * step;
+      return Math.round(v * 100) / 100;
+    }
+    function calc3d(material, weightG, hours, assembly) {
+      var s = state.settings;
+      var perKg = material === "PLA" ? num(s.pla) : material === "PETG" ? num(s.petg) : 0;
+      var matCost = (num(weightG) / 1000) * perKg;
+      var machCost = num(hours) * num(s.machine);
+      var asm = assembly ? num(s.assembly) : 0;
+      var subtotal = matCost + machCost + asm;
+      var withLoss = subtotal * (1 + num(s.loss) / 100);
+      var withPack = withLoss + num(s.packaging);
+      var suggested = roundPrice(withPack * num(s.margin));
+      return { matCost: matCost, machCost: machCost, asm: asm, subtotal: subtotal, withLoss: withLoss, suggested: suggested };
+    }
+    function suggestedFromCost(cost) {
+      return roundPrice(num(cost) * num(state.settings.margin));
+    }
+
+    /* ============================================================
+       GOOGLE DRIVE — login com Google + salvamento automático
+       Usa Google Identity Services + Drive API v3 (escopo
+       drive.file: o app só enxerga os arquivos que ele mesmo cria).
+       ============================================================ */
+    var Drive = {
+      token: null,
+      tokenClient: null,
+      folderId: null,
+      fileId: null,
+      connected: false,
+      saveTimer: null,
+      saving: false,
+      lastError: "",
+      clientId: function () { return (localStorage.getItem(LS_CLIENT) || "").trim(); },
+
+      setStatus: function (mode, text) {
+        var chip = $("syncChip"), st = $("syncText");
+        chip.classList.remove("ok", "err", "busy");
+        if (mode) chip.classList.add(mode);
+        st.textContent = text;
+        var dot = $("driveDot"), ds = $("driveStatus");
+        if (dot) dot.style.background = mode === "ok" ? "var(--lime)" : mode === "err" ? "var(--danger)" : mode === "busy" ? "var(--teal)" : "var(--warn)";
+        if (ds) ds.textContent = text.replace(/^Drive: /, "Drive — ");
+      },
+
+      initClient: function () {
+        var cid = this.clientId();
+        if (!cid) { this.setStatus("", "Drive: falta o ID do cliente (Ajustes)"); return false; }
+        if (!window.google || !google.accounts || !google.accounts.oauth2) return false;
+        var self = this;
+        this.tokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: cid,
+          scope: DRIVE_SCOPE,
+          callback: function (resp) { self.onToken(resp); },
+          error_callback: function (err) {
+            self.connected = false;
+            self.setStatus("err", "Drive: login não concluído");
+            if (err && err.type !== "popup_closed") toast("Não foi possível entrar no Google. Tente de novo.");
+          }
+        });
+        return true;
+      },
+
+      connect: function (interactive) {
+        if (!this.clientId()) {
+          toast("Primeiro salve o ID do cliente Google, aqui em Ajustes.");
+          switchTab("ajustes");
+          $("driveClientId").focus();
+          return;
+        }
+        if (!this.tokenClient && !this.initClient()) {
+          toast("O serviço do Google ainda está carregando. Tente de novo em alguns segundos.");
+          return;
+        }
+        this.setStatus("busy", "Drive: conectando…");
+        this.tokenClient.requestAccessToken({ prompt: interactive ? "consent" : "" });
+      },
+
+      onToken: function (resp) {
+        if (!resp || resp.error) { this.connected = false; this.setStatus("err", "Drive: acesso negado"); return; }
+        this.token = resp.access_token;
+        this.connected = true;
+        this.setStatus("busy", "Drive: procurando seus dados…");
+        var self = this;
+        this.bootstrap().then(function (loadedRemote) {
+          self.setStatus("ok", "Drive: conectado" + (loadedRemote ? " — dados carregados" : ""));
+          if (loadedRemote) { renderAll(); toast("Dados carregados do Google Drive."); }
+          else { self.saveNow(); }
+        }).catch(function () {
+          self.connected = false;
+          self.setStatus("err", "Drive: erro ao acessar a pasta");
+          toast("Erro ao acessar o Google Drive. Tente conectar de novo.");
+        });
+      },
+
+      api: function (url, opts) {
+        var self = this;
+        opts = opts || {};
+        opts.headers = Object.assign({}, opts.headers || {}, { Authorization: "Bearer " + this.token });
+        return fetch(url, opts).then(function (r) {
+          if (r.status === 401) { self.token = null; self.connected = false; self.setStatus("err", "Drive: sessão expirada — toque para reconectar"); throw new Error("401"); }
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r;
+        });
+      },
+
+      bootstrap: function () {
+        var self = this;
+        var q = encodeURIComponent("name='" + DRIVE_FOLDER + "' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+        return this.api("https://www.googleapis.com/drive/v3/files?q=" + q + "&fields=files(id,name)")
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data.files && data.files.length) { self.folderId = data.files[0].id; return null; }
+            return self.api("https://www.googleapis.com/drive/v3/files", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name: DRIVE_FOLDER, mimeType: "application/vnd.google-apps.folder" })
+            }).then(function (r) { return r.json(); }).then(function (f) { self.folderId = f.id; });
+          })
+          .then(function () {
+            var q2 = encodeURIComponent("name='" + DRIVE_FILE + "' and '" + self.folderId + "' in parents and trashed=false");
+            return self.api("https://www.googleapis.com/drive/v3/files?q=" + q2 + "&fields=files(id,name,modifiedTime)");
+          })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data.files && data.files.length) {
+              self.fileId = data.files[0].id;
+              return self.download().then(function () { return true; });
+            }
+            self.fileId = null;
+            return false;
+          });
+      },
+
+      download: function () {
+        var self = this;
+        return this.api("https://www.googleapis.com/drive/v3/files/" + this.fileId + "?alt=media")
+          .then(function (r) { return r.json(); })
+          .then(function (remote) {
+            if (remote && Array.isArray(remote.products) && Array.isArray(remote.sales)) {
+              var remoteTime = new Date(remote.updatedAt || 0).getTime();
+              var localTime = new Date(state.updatedAt || 0).getTime();
+              if (remoteTime >= localTime || state.products.length === 0 && state.sales.length === 0) {
+                remote.settings = Object.assign({}, DEFAULT_SETTINGS, remote.settings || {});
+                state = remote;
+                try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch (e) {}
+                self.markSynced();
+              }
+            }
+          });
+      },
+
+      scheduleSave: function () {
+        if (!this.connected || !this.token) return;
+        var self = this;
+        clearTimeout(this.saveTimer);
+        this.saveTimer = setTimeout(function () { self.saveNow(); }, 1200);
+      },
+
+      saveNow: function () {
+        if (!this.connected || !this.token) { if (!this.connected) toast("Conecte o Google Drive para salvar na nuvem."); return; }
+        if (this.saving) { this.scheduleSave(); return; }
+        this.saving = true;
+        this.setStatus("busy", "Drive: salvando…");
+        var self = this;
+        var content = JSON.stringify(state);
+        var boundary = "-------nvprint3d" + Date.now().toString(36);
+        var meta = this.fileId ? { name: DRIVE_FILE } : { name: DRIVE_FILE, parents: [this.folderId] };
+        var body = "--" + boundary + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" +
+          JSON.stringify(meta) + "\r\n--" + boundary + "\r\nContent-Type: application/json\r\n\r\n" +
+          content + "\r\n--" + boundary + "--";
+        var url = this.fileId
+          ? "https://www.googleapis.com/upload/drive/v3/files/" + this.fileId + "?uploadType=multipart"
+          : "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart";
+        this.api(url, { method: this.fileId ? "PATCH" : "POST", headers: { "Content-Type": "multipart/related; boundary=" + boundary }, body: body })
+          .then(function (r) { return r.json(); })
+          .then(function (f) {
+            if (f && f.id) self.fileId = f.id;
+            self.saving = false;
+            self.markSynced();
+            self.setStatus("ok", "Drive: salvo agora");
+          })
+          .catch(function () {
+            self.saving = false;
+            self.setStatus("err", "Drive: falha ao salvar — toque para tentar de novo");
+          });
+      },
+
+      markSynced: function () {
+        var el = $("driveLastSync");
+        if (el) el.textContent = "Última sincronização: " + new Date().toLocaleString("pt-BR");
+      },
+
+      disconnect: function () {
+        if (this.token && window.google && google.accounts && google.accounts.oauth2) {
+          google.accounts.oauth2.revoke(this.token, function () {});
+        }
+        this.token = null; this.connected = false; this.fileId = null; this.folderId = null;
+        this.setStatus("", "Drive: não conectado");
+        toast("Google Drive desconectado neste aparelho. Os dados continuam salvos aqui.");
+      },
+
+      tryAutoConnect: function () {
+        if (!this.clientId()) { this.setStatus("", "Drive: não conectado"); return; }
+        var tries = 0, self = this;
+        var iv = setInterval(function () {
+          tries++;
+          if (self.initClient()) {
+            clearInterval(iv);
+            self.tokenClient.requestAccessToken({ prompt: "" });
+          } else if (tries > 24) {
+            clearInterval(iv);
+            self.setStatus("", "Drive: toque para conectar");
+          }
+        }, 500);
+      }
+    };
+
+    /* ---------- login ---------- */
+    function showApp() {
+      $("loginView").hidden = true;
+      $("appView").hidden = false;
+      $("userMail").textContent = sessionEmail;
+      fillSettingsForm();
+      renderAll();
+      Drive.tryAutoConnect();
+    }
+    $("loginForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var email = $("loginEmail").value.trim().toLowerCase();
+      if (ALLOWED_EMAILS.indexOf(email) === -1) {
+        var err = $("loginError");
+        err.textContent = "Este e-mail não tem acesso a este app. Use o e-mail do Marco ou o da Flávia.";
+        err.hidden = false;
+        return;
+      }
+      $("loginError").hidden = true;
+      sessionEmail = email;
+      localStorage.setItem(LS_SESSION, email);
+      showApp();
+      toast("Bem-vindo(a)! Você entrou com " + email);
+    });
+    $("logoutBtn").addEventListener("click", function () {
+      localStorage.removeItem(LS_SESSION);
+      sessionEmail = "";
+      $("appView").hidden = true;
+      $("loginView").hidden = false;
+    });
+
+    /* ---------- abas ---------- */
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach(function (b) {
+        b.setAttribute("aria-selected", b.getAttribute("data-tab") === name ? "true" : "false");
+      });
+      ["catalogo", "vendas", "relatorios", "ajustes"].forEach(function (t) {
+        $("tab-" + t).hidden = t !== name;
+      });
+      if (name === "vendas") renderSales();
+      if (name === "relatorios") renderReports();
+    }
+    document.querySelectorAll(".tab-btn").forEach(function (b) {
+      b.addEventListener("click", function () { switchTab(b.getAttribute("data-tab")); });
+    });
+
+    /* ---------- catálogo ---------- */
+    var photoIdx = {}; // productId -> índice da foto exibida no cartão
+    function renderCatalog() {
+      var q = $("searchInput").value.trim().toLowerCase();
+      var grid = $("catalogGrid");
+      var list = state.products.filter(function (p) {
+        if (catalogFilter !== "todos" && p.type !== catalogFilter) return false;
+        if (!q) return true;
+        return (p.name || "").toLowerCase().indexOf(q) > -1 ||
+               (p.category || "").toLowerCase().indexOf(q) > -1 ||
+               (p.barcode || "").indexOf(q) > -1;
+      });
+      $("catalogEmpty").hidden = state.products.length !== 0;
+      $("catalogNoResult").hidden = !(state.products.length > 0 && list.length === 0);
+      grid.innerHTML = list.map(function (p) {
+        var photos = p.photos || [];
+        var startIdx = (typeof p.mainPhoto === "number" ? p.mainPhoto : 0);
+        var idx = photoIdx[p.id] != null ? photoIdx[p.id] : startIdx;
+        idx = Math.min(Math.max(idx, 0), Math.max(photos.length - 1, 0));
+        var stockCls = p.stock <= 0 ? "out" : p.stock <= 2 ? "low" : "ok";
+        var stockTxt = p.stock <= 0 ? "Esgotado" : "Estoque: " + p.stock;
+        var photoHtml;
+        if (photos.length) {
+          photoHtml = '<img src="' + photos[idx] + '" alt="Foto de ' + esc(p.name) + '" />' +
+            (photos.length > 1 ?
+              '<button class="photo-nav prev" type="button" data-nav="-1" data-id="' + p.id + '" aria-label="Foto anterior">‹</button>' +
+              '<button class="photo-nav next" type="button" data-nav="1" data-id="' + p.id + '" aria-label="Próxima foto">›</button>' +
+              '<span class="photo-count">' + (idx + 1) + '/' + photos.length + '</span>' : "");
+        } else {
+          photoHtml = '<div class="no-photo">' + esc((p.name || "P").trim().charAt(0).toUpperCase()) + '<small>SEM FOTO</small></div>';
+        }
+        return '<article class="card">' +
+          '<div class="card-photo">' + photoHtml +
+            '<span class="type-tag ' + (p.type === "3d" ? "t3d" : "toutro") + '">' + (p.type === "3d" ? "IMPRESSÃO 3D" : "OUTRO PRODUTO") + '</span>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<h3>' + esc(p.name) + '</h3>' +
+            (p.category ? '<div class="card-cat">' + esc(p.category) + '</div>' : "") +
+            '<div class="card-price mono">' + money(p.price) + '</div>' +
+            '<div class="stock ' + stockCls + '">' + stockTxt + '</div>' +
+            '<div class="card-actions">' +
+              '<button class="btn primary small" type="button" data-sell="' + p.id + '"' + (p.stock <= 0 ? " disabled" : "") + '>Vender</button>' +
+              '<button class="btn ghost small" type="button" data-edit="' + p.id + '">Editar</button>' +
+            '</div>' +
+          '</div></article>';
+      }).join("");
+      grid.querySelectorAll("[data-nav]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var p = state.products.find(function (x) { return x.id === b.getAttribute("data-id"); });
+          if (!p || !p.photos) return;
+          var cur = photoIdx[p.id] != null ? photoIdx[p.id] : (typeof p.mainPhoto === "number" ? p.mainPhoto : 0);
+          photoIdx[p.id] = (cur + parseInt(b.getAttribute("data-nav"), 10) + p.photos.length) % p.photos.length;
+          renderCatalog();
+        });
+      });
+      grid.querySelectorAll("[data-edit]").forEach(function (b) {
+        b.addEventListener("click", function () { openProduct(b.getAttribute("data-edit")); });
+      });
+      grid.querySelectorAll("[data-sell]").forEach(function (b) {
+        b.addEventListener("click", function () { openSale(b.getAttribute("data-sell")); });
+      });
+    }
+    $("searchInput").addEventListener("input", renderCatalog);
+    document.querySelectorAll("[data-filter]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        catalogFilter = b.getAttribute("data-filter");
+        document.querySelectorAll("[data-filter]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderCatalog();
+      });
+    });
+
+    /* ---------- fotos: reduzir e guardar como data URL ---------- */
+    function fileToDataUrl(file) {
+      return new Promise(function (resolve, reject) {
+        var img = new Image();
+        var url = URL.createObjectURL(file);
+        img.onload = function () {
+          var max = 900, scale = Math.min(1, max / Math.max(img.width, img.height));
+          var c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          resolve(c.toDataURL("image/jpeg", 0.82));
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("img")); };
+        img.src = url;
+      });
+    }
+    function renderPhotoGrid() {
+      var g = $("photoGrid");
+      g.innerHTML = editingPhotos.map(function (src, i) {
+        return '<div class="photo-thumb' + (i === editingMain ? " main" : "") + '">' +
+          '<img src="' + src + '" alt="Foto ' + (i + 1) + ' do produto" />' +
+          '<button type="button" class="rm" data-rm="' + i + '" aria-label="Remover foto">✕</button>' +
+          '<button type="button" class="star' + (i === editingMain ? " on" : "") + '" data-star="' + i + '" aria-label="Definir como foto principal">★</button>' +
+          (i === editingMain ? '<span class="main-label">PRINCIPAL</span>' : "") +
+        '</div>';
+      }).join("");
+      g.querySelectorAll("[data-rm]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var i = parseInt(b.getAttribute("data-rm"), 10);
+          editingPhotos.splice(i, 1);
+          if (editingMain >= editingPhotos.length) editingMain = Math.max(0, editingPhotos.length - 1);
+          renderPhotoGrid();
+        });
+      });
+      g.querySelectorAll("[data-star]").forEach(function (b) {
+        b.addEventListener("click", function () { editingMain = parseInt(b.getAttribute("data-star"), 10); renderPhotoGrid(); });
+      });
+      $("addPhotoBtn").disabled = editingPhotos.length >= 10;
+      $("addPhotoBtn").textContent = editingPhotos.length >= 10 ? "Máximo de 10 fotos" : "+ Adicionar fotos";
+    }
+    $("addPhotoBtn").addEventListener("click", function () { $("photoFile").click(); });
+    $("photoFile").addEventListener("change", function () {
+      var files = Array.prototype.slice.call($("photoFile").files || []);
+      $("photoFile").value = "";
+      var room = 10 - editingPhotos.length;
+      files.slice(0, room).reduce(function (chain, f) {
+        return chain.then(function () { return fileToDataUrl(f); }).then(function (d) { editingPhotos.push(d); });
+      }, Promise.resolve()).then(renderPhotoGrid).catch(function () { toast("Não consegui ler uma das fotos."); renderPhotoGrid(); });
+    });
+
+    /* ---------- formulário de produto ---------- */
+    function setType(t) {
+      editingType = t;
+      $("typeBtn3d").setAttribute("aria-pressed", t === "3d" ? "true" : "false");
+      $("typeBtnOutro").setAttribute("aria-pressed", t === "outro" ? "true" : "false");
+      $("block3d").hidden = t !== "3d";
+      $("blockOutro").hidden = t !== "outro";
+      updateCalc();
+    }
+    $("typeBtn3d").addEventListener("click", function () { setType("3d"); });
+    $("typeBtnOutro").addEventListener("click", function () { setType("outro"); });
+
+    function updateCalc() {
+      if (editingType === "3d") {
+        var c = calc3d($("pMaterial").value, $("pWeight").value, $("pHours").value, $("pAssembly").value === "sim");
+        $("calcBox").innerHTML =
+          '<div class="line"><span>Material</span><span class="mono">' + money(c.matCost) + '</span></div>' +
+          '<div class="line"><span>Máquina</span><span class="mono">' + money(c.machCost) + '</span></div>' +
+          '<div class="line"><span>Montagem</span><span class="mono">' + money(c.asm) + '</span></div>' +
+          '<div class="line"><span>Com perda (' + esc(state.settings.loss) + '%) e embalagem</span><span class="mono">' + money(c.withLoss + num(state.settings.packaging)) + '</span></div>' +
+          '<div class="line total"><span>Preço sugerido (×' + esc(state.settings.margin) + ')</span><span class="mono">' + money(c.suggested) + '</span></div>' +
+          '<button class="btn small primary" type="button" id="useSuggested" style="margin-top:9px">Usar preço sugerido</button>';
+        var btn = $("useSuggested");
+        if (btn) btn.addEventListener("click", function () { $("pPrice").value = c.suggested; });
+      } else {
+        var sug = suggestedFromCost($("pCost").value);
+        $("calcBoxOutro").innerHTML =
+          '<div class="line total"><span>Preço sugerido (custo ×' + esc(state.settings.margin) + ')</span><span class="mono">' + money(sug) + '</span></div>' +
+          '<button class="btn small primary" type="button" id="useSuggested2" style="margin-top:9px">Usar preço sugerido</button>';
+        var btn2 = $("useSuggested2");
+        if (btn2) btn2.addEventListener("click", function () { $("pPrice").value = sug; });
+      }
+    }
+    ["pMaterial", "pWeight", "pHours", "pAssembly", "pCost"].forEach(function (id) {
+      $(id).addEventListener("input", updateCalc);
+      $(id).addEventListener("change", updateCalc);
+    });
+
+    function openProduct(id) {
+      var p = id ? state.products.find(function (x) { return x.id === id; }) : null;
+      editingId = p ? p.id : null;
+      editingPhotos = p && p.photos ? p.photos.slice() : [];
+      editingMain = p && typeof p.mainPhoto === "number" ? Math.min(p.mainPhoto, Math.max(editingPhotos.length - 1, 0)) : 0;
+      // foto principal vai para a posição 0 ao salvar? Não: guardamos o índice.
+      $("productModalTitle").textContent = p ? "Editar produto" : "Novo produto";
+      $("deleteProductBtn").hidden = !p;
+      $("pName").value = p ? p.name : "";
+      $("pCategory").value = p ? (p.category || "") : "";
+      $("pStock").value = p ? p.stock : 0;
+      $("pBarcode").value = p ? (p.barcode || "") : "";
+      $("pMaterial").value = p && p.material ? p.material : "PLA";
+      $("pAssembly").value = p && p.assembly ? "sim" : "nao";
+      $("pWeight").value = p && p.weightG ? p.weightG : "";
+      $("pHours").value = p && p.printHours ? p.printHours : "";
+      $("pCost").value = p && p.cost ? p.cost : "";
+      $("pPrice").value = p ? p.price : "";
+      setType(p ? p.type : "3d");
+      renderPhotoGrid();
+      $("productModal").hidden = false;
+    }
+    function closeProduct() { $("productModal").hidden = true; }
+    $("newProductBtn").addEventListener("click", function () { openProduct(null); });
+    $("emptyNewBtn").addEventListener("click", function () { openProduct(null); });
+    $("cancelProductBtn").addEventListener("click", closeProduct);
+    $("deleteProductBtn").addEventListener("click", function () {
+      if (!editingId) return;
+      askConfirm("Excluir produto?", "O produto sai do catálogo. As vendas já registradas continuam nos relatórios.", function () {
+        state.products = state.products.filter(function (x) { return x.id !== editingId; });
+        persist(); closeProduct(); renderAll();
+        toast("Produto excluído.");
+      });
+    });
+    $("productForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var name = $("pName").value.trim();
+      var price = num($("pPrice").value);
+      if (!name) { toast("Dê um nome ao produto."); return; }
+      if (price <= 0) { toast("Informe o preço de venda."); return; }
+      var data = {
+        name: name,
+        type: editingType,
+        category: $("pCategory").value.trim(),
+        barcode: $("pBarcode").value.trim(),
+        stock: Math.max(0, parseInt($("pStock").value, 10) || 0),
+        price: price,
+        material: $("pMaterial").value,
+        weightG: num($("pWeight").value),
+        printHours: num($("pHours").value),
+        assembly: $("pAssembly").value === "sim",
+        cost: num($("pCost").value),
+        photos: editingPhotos.slice(),
+        mainPhoto: editingPhotos.length ? editingMain : 0
+      };
+      // A foto principal fica na posição mainPhoto; o catálogo usa esse índice.
+      if (editingId) {
+        var p = state.products.find(function (x) { return x.id === editingId; });
+        Object.assign(p, data);
+        toast("Produto atualizado.");
+      } else {
+        data.id = uid();
+        state.products.unshift(data);
+        toast("Produto cadastrado.");
+      }
+      persist(); closeProduct(); renderAll();
+    });
+
+    /* ---------- código de barras ---------- */
+    var scanStream = null, scanTimer = null, scanTarget = null; // 'search' | 'form' | 'sale'
+    function stopScanner() {
+      if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+      if (scanStream) { scanStream.getTracks().forEach(function (t) { t.stop(); }); scanStream = null; }
+      $("scannerModal").hidden = true;
+    }
+    function handleCode(code) {
+      code = (code || "").trim();
+      if (!code) return;
+      stopScanner();
+      if (scanTarget === "form") {
+        $("pBarcode").value = code;
+        toast("Código lido: " + code);
+        return;
+      }
+      if (scanTarget === "sale") {
+        var ps = state.products.find(function (x) { return x.barcode === code; });
+        if (ps) { $("sProduct").value = ps.id; onSaleProductChange(); toast("Produto encontrado: " + ps.name); }
+        else toast("Nenhum produto com o código " + code + ".");
+        return;
+      }
+      // busca no catálogo
+      var found = state.products.find(function (x) { return x.barcode === code; });
+      if (found) {
+        $("searchInput").value = code;
+        catalogFilter = "todos";
+        document.querySelectorAll("[data-filter]").forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-filter") === "todos" ? "true" : "false"); });
+        renderCatalog();
+        toast("Produto encontrado: " + found.name);
+      } else {
+        askConfirm("Código novo", "Nenhum produto tem o código " + code + ". Quer cadastrar um produto com ele agora?", function () {
+          openProduct(null);
+          $("pBarcode").value = code;
+        });
+      }
+    }
+    function openScanner(target) {
+      scanTarget = target;
+      $("manualCode").value = "";
+      $("scannerModal").hidden = false;
+      if (!("BarcodeDetector" in window) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        toast("Este aparelho/navegador não lê pela câmera. Digite o código abaixo do vídeo.");
+        return;
+      }
+      var detector;
+      try { detector = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "qr_code"] }); }
+      catch (e) { try { detector = new BarcodeDetector(); } catch (e2) { toast("Leitor não disponível aqui. Digite o código."); return; } }
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function (stream) {
+        scanStream = stream;
+        var video = $("scannerVideo");
+        video.srcObject = stream;
+        video.play();
+        scanTimer = setInterval(function () {
+          detector.detect(video).then(function (codes) {
+            if (codes && codes.length && codes[0].rawValue) handleCode(codes[0].rawValue);
+          }).catch(function () {});
+        }, 450);
+      }).catch(function () {
+        toast("Não consegui abrir a câmera. Digite o código manualmente.");
+      });
+    }
+    $("closeScannerBtn").addEventListener("click", stopScanner);
+    $("manualCodeBtn").addEventListener("click", function () { handleCode($("manualCode").value); });
+    $("scanSearchBtn").addEventListener("click", function () { openScanner("search"); });
+    $("pScanBtn").addEventListener("click", function () { openScanner("form"); });
+    $("sScanBtn").addEventListener("click", function () { openScanner("sale"); });
+
+    /* ---------- vendas ---------- */
+    function fillProductSelect(selectedId) {
+      var sel = $("sProduct");
+      sel.innerHTML = state.products.map(function (p) {
+        return '<option value="' + p.id + '"' + (p.id === selectedId ? " selected" : "") + (p.stock <= 0 ? " disabled" : "") + '>' +
+          esc(p.name) + ' — ' + money(p.price) + ' (estoque: ' + p.stock + ')</option>';
+      }).join("");
+    }
+    function onSaleProductChange() {
+      var p = state.products.find(function (x) { return x.id === $("sProduct").value; });
+      if (p) {
+        $("sPrice").value = p.price;
+        $("sStockHint").textContent = "Estoque atual: " + p.stock + " unidade(s).";
+      }
+      updateSaleTotal();
+    }
+    function updateSaleTotal() {
+      $("sTotal").textContent = money(num($("sQty").value) * num($("sPrice").value));
+    }
+    $("sProduct").addEventListener("change", onSaleProductChange);
+    $("sQty").addEventListener("input", updateSaleTotal);
+    $("sPrice").addEventListener("input", updateSaleTotal);
+
+    function openSale(productId) {
+      if (!state.products.length) { toast("Cadastre um produto primeiro."); return; }
+      fillProductSelect(productId);
+      $("sQty").value = 1;
+      $("sDate").value = todayStr();
+      onSaleProductChange();
+      $("saleModal").hidden = false;
+    }
+    $("newSaleBtn").addEventListener("click", function () { openSale(null); });
+    $("cancelSaleBtn").addEventListener("click", function () { $("saleModal").hidden = true; });
+    $("saleForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var p = state.products.find(function (x) { return x.id === $("sProduct").value; });
+      if (!p) { toast("Escolha um produto."); return; }
+      var qty = parseInt($("sQty").value, 10) || 0;
+      var price = num($("sPrice").value);
+      if (qty <= 0) { toast("Informe a quantidade."); return; }
+      if (qty > p.stock) { toast("Estoque insuficiente: só há " + p.stock + " unidade(s)."); return; }
+      p.stock -= qty;
+      state.sales.unshift({
+        id: uid(),
+        productId: p.id,
+        productName: p.name,
+        qty: qty,
+        unitPrice: price,
+        total: Math.round(qty * price * 100) / 100,
+        fair: $("sFair").value,
+        channel: $("sChannel").value,
+        date: $("sDate").value || todayStr()
+      });
+      persist();
+      $("saleModal").hidden = true;
+      renderAll();
+      toast("Venda registrada: " + qty + "× " + p.name + " — " + money(qty * price));
+    });
+
+    function renderSales() {
+      var list = $("salesList");
+      var today = todayStr();
+      var month = today.slice(0, 7);
+      var tToday = 0, tMonth = 0, tAll = 0;
+      state.sales.forEach(function (s) {
+        tAll += num(s.total);
+        if (s.date === today) tToday += num(s.total);
+        if ((s.date || "").slice(0, 7) === month) tMonth += num(s.total);
+      });
+      $("statToday").textContent = money(tToday);
+      $("statMonth").textContent = money(tMonth);
+      $("statTotal").textContent = money(tAll);
+      $("salesEmpty").hidden = state.sales.length !== 0;
+      list.innerHTML = state.sales.map(function (s) {
+        return '<div class="sale-item">' +
+          '<div class="grow"><div class="nm">' + esc(s.productName) + ' <span style="color:var(--muted);font-weight:600">× ' + s.qty + '</span></div>' +
+          '<div class="meta">' + fmtDate(s.date) + ' • ' + esc(s.fair) + ' • ' + esc(s.channel) + '</div></div>' +
+          '<div class="val mono">' + money(s.total) + '</div>' +
+          '<button class="icon-btn danger" type="button" data-del-sale="' + s.id + '" aria-label="Apagar venda">✕</button>' +
+        '</div>';
+      }).join("");
+      list.querySelectorAll("[data-del-sale]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var id = b.getAttribute("data-del-sale");
+          askConfirm("Apagar esta venda?", "A venda sai dos relatórios e a quantidade volta para o estoque do produto.", function () {
+            var s = state.sales.find(function (x) { return x.id === id; });
+            if (s) {
+              var p = state.products.find(function (x) { return x.id === s.productId; });
+              if (p) p.stock += s.qty;
+              state.sales = state.sales.filter(function (x) { return x.id !== id; });
+              persist(); renderAll();
+              toast("Venda apagada e estoque devolvido.");
+            }
+          });
+        });
+      });
+    }
+
+    /* ---------- relatórios ---------- */
+    function periodSales() {
+      if (reportPeriod === "tudo") return state.sales.slice();
+      var now = new Date();
+      if (reportPeriod === "mes") {
+        var ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+        return state.sales.filter(function (s) { return (s.date || "").slice(0, 7) === ym; });
+      }
+      var from = new Date(now.getTime() - 29 * 86400000);
+      var fromStr = from.getFullYear() + "-" + String(from.getMonth() + 1).padStart(2, "0") + "-" + String(from.getDate()).padStart(2, "0");
+      return state.sales.filter(function (s) { return (s.date || "") >= fromStr; });
+    }
+    function barChart(el, entries, teal) {
+      if (!entries.length) { el.innerHTML = '<p class="desc" style="margin:0">Sem vendas no período.</p>'; return; }
+      var max = Math.max.apply(null, entries.map(function (e) { return e.value; }).concat([1]));
+      el.innerHTML = entries.map(function (e) {
+        return '<div class="bar-row"><div class="bar-head"><span>' + esc(e.label) + '</span><b class="mono">' + money(e.value) + '</b></div>' +
+          '<div class="bar-track"><div class="bar-fill' + (teal ? " teal" : "") + '" style="width:' + Math.max(3, Math.round(e.value / max * 100)) + '%"></div></div></div>';
+      }).join("");
+    }
+    function groupSum(sales, key) {
+      var map = {};
+      sales.forEach(function (s) { var k = s[key] || "—"; map[k] = (map[k] || 0) + num(s.total); });
+      return Object.keys(map).map(function (k) { return { label: k, value: map[k] }; }).sort(function (a, b) { return b.value - a.value; });
+    }
+    function renderReports() {
+      var sales = periodSales();
+      var revenue = sales.reduce(function (a, s) { return a + num(s.total); }, 0);
+      var items = sales.reduce(function (a, s) { return a + (s.qty || 0); }, 0);
+      $("repRevenue").textContent = money(revenue);
+      $("repCount").textContent = sales.length;
+      $("repItems").textContent = items;
+      barChart($("repByFair"), groupSum(sales, "fair"), false);
+      barChart($("repByChannel"), groupSum(sales, "channel"), true);
+      var byProd = {};
+      sales.forEach(function (s) {
+        var k = s.productName || "Produto";
+        if (!byProd[k]) byProd[k] = { name: k, qty: 0, total: 0 };
+        byProd[k].qty += s.qty || 0; byProd[k].total += num(s.total);
+      });
+      var top = Object.keys(byProd).map(function (k) { return byProd[k]; }).sort(function (a, b) { return b.qty - a.qty || b.total - a.total; }).slice(0, 10);
+      $("repTop").innerHTML = top.length ? top.map(function (t, i) {
+        return '<div class="rank-item"><div class="rank-num">' + (i + 1) + '</div>' +
+          '<div class="grow"><div class="nm" style="font-weight:700">' + esc(t.name) + '</div>' +
+          '<div class="meta">' + t.qty + ' unidade(s) vendida(s)</div></div>' +
+          '<div class="val mono" style="font-weight:800">' + money(t.total) + '</div></div>';
+      }).join("") : '<p class="desc" style="margin:0">Sem vendas no período.</p>';
+    }
+    document.querySelectorAll("[data-period]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        reportPeriod = b.getAttribute("data-period");
+        document.querySelectorAll("[data-period]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderReports();
+      });
+    });
+
+    /* ---------- NF-e (XML) ---------- */
+    function xmlText(parent, tag) {
+      var el = parent.getElementsByTagName(tag)[0];
+      return el ? (el.textContent || "").trim() : "";
+    }
+    $("nfeBtn").addEventListener("click", function () { $("nfeFile").click(); });
+    $("nfeFile").addEventListener("change", function () {
+      var f = ($("nfeFile").files || [])[0];
+      $("nfeFile").value = "";
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var doc;
+        try { doc = new DOMParser().parseFromString(String(reader.result), "text/xml"); }
+        catch (e) { toast("Não consegui ler esse arquivo. Confira se é o XML da NF-e."); return; }
+        if (doc.getElementsByTagName("parsererror").length) { toast("XML inválido. Confira o arquivo da nota."); return; }
+        var dets = doc.getElementsByTagName("det");
+        pendingNfeItems = [];
+        for (var i = 0; i < dets.length; i++) {
+          var prod = dets[i].getElementsByTagName("prod")[0];
+          if (!prod) continue;
+          var name = xmlText(prod, "xProd");
+          if (!name) continue;
+          var cost = num(xmlText(prod, "vUnCom"));
+          var qty = Math.max(1, Math.floor(num(xmlText(prod, "qCom")) || 1));
+          var ean = xmlText(prod, "cEAN");
+          if (ean === "SEM GTIN") ean = "";
+          pendingNfeItems.push({ name: name, cost: cost, qty: qty, barcode: ean, price: suggestedFromCost(cost) });
+        }
+        if (!pendingNfeItems.length) { toast("Nenhum item encontrado nesse XML."); return; }
+        renderNfeList();
+        $("nfeModal").hidden = false;
+      };
+      reader.readAsText(f);
+    });
+    function renderNfeList() {
+      $("nfeList").innerHTML = pendingNfeItems.map(function (it, i) {
+        return '<div class="nfe-item"><div class="nm">' + esc(it.name) + '</div>' +
+          '<div class="row2">' +
+            '<div><label>Custo da nota (R$)</label><input type="number" step="0.01" min="0" data-nfe="cost" data-i="' + i + '" value="' + it.cost + '" /></div>' +
+            '<div><label>Preço de venda (R$)</label><input type="number" step="0.01" min="0" data-nfe="price" data-i="' + i + '" value="' + it.price + '" /></div>' +
+            '<div><label>Estoque</label><input type="number" step="1" min="0" data-nfe="qty" data-i="' + i + '" value="' + it.qty + '" /></div>' +
+          '</div>' +
+          (it.barcode ? '<p class="hint" style="margin:7px 0 0">Código de barras da nota: <span class="mono">' + esc(it.barcode) + '</span></p>' : "") +
+        '</div>';
+      }).join("");
+      $("nfeList").querySelectorAll("[data-nfe]").forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          var it = pendingNfeItems[parseInt(inp.getAttribute("data-i"), 10)];
+          var field = inp.getAttribute("data-nfe");
+          it[field] = num(inp.value);
+          if (field === "cost") {
+            it.price = suggestedFromCost(it.cost);
+            var priceInput = $("nfeList").querySelector('[data-nfe="price"][data-i="' + inp.getAttribute("data-i") + '"]');
+            if (priceInput) priceInput.value = it.price;
+          }
+        });
+      });
+    }
+    $("cancelNfeBtn").addEventListener("click", function () { $("nfeModal").hidden = true; pendingNfeItems = []; });
+    $("importNfeBtn").addEventListener("click", function () {
+      var added = 0;
+      pendingNfeItems.forEach(function (it) {
+        if (!it.name || num(it.price) <= 0) return;
+        var existing = it.barcode ? state.products.find(function (p) { return p.barcode && p.barcode === it.barcode; }) : null;
+        if (existing) {
+          existing.stock += Math.floor(it.qty) || 0;
+          existing.cost = it.cost;
+          added++;
+        } else {
+          state.products.unshift({
+            id: uid(), name: it.name, type: "outro", category: "Comprados (NF-e)",
+            barcode: it.barcode || "", stock: Math.floor(it.qty) || 0,
+            price: num(it.price), cost: num(it.cost),
+            material: "PLA", weightG: 0, printHours: 0, assembly: false,
+            photos: [], mainPhoto: 0
+          });
+          added++;
+        }
+      });
+      pendingNfeItems = [];
+      $("nfeModal").hidden = true;
+      persist(); renderAll();
+      toast(added ? added + " item(ns) importados da nota." : "Nada foi importado — confira os preços.");
+    });
+
+    /* ---------- ajustes ---------- */
+    function fillSettingsForm() {
+      var s = state.settings;
+      $("setPla").value = s.pla; $("setPetg").value = s.petg;
+      $("setMachine").value = s.machine; $("setAssembly").value = s.assembly;
+      $("setLoss").value = s.loss; $("setPackaging").value = s.packaging;
+      $("setMargin").value = s.margin; $("setRounding").value = s.rounding;
+      var cid = $("driveClientId");
+      if (cid && !cid.value) cid.value = Drive.clientId();
+    }
+    $("settingsForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      state.settings = {
+        pla: num($("setPla").value), petg: num($("setPetg").value),
+        machine: num($("setMachine").value), assembly: num($("setAssembly").value),
+        loss: num($("setLoss").value), packaging: num($("setPackaging").value),
+        margin: Math.max(1, num($("setMargin").value) || 1), rounding: num($("setRounding").value)
+      };
+      persist();
+      toast("Valores de precificação salvos.");
+    });
+
+    /* ---------- Drive: botões ---------- */
+    $("driveSaveClientBtn").addEventListener("click", function () {
+      var v = $("driveClientId").value.trim();
+      if (!v) { toast("Cole o ID do cliente Google primeiro."); return; }
+      localStorage.setItem(LS_CLIENT, v);
+      Drive.tokenClient = null;
+      toast("ID do cliente salvo. Agora toque em “Conectar com o Google”.");
+    });
+    $("driveConnectBtn").addEventListener("click", function () { Drive.connect(true); });
+    $("driveSyncNowBtn").addEventListener("click", function () {
+      if (!Drive.connected) { Drive.connect(true); return; }
+      Drive.saveNow();
+      toast("Salvando no Google Drive…");
+    });
+    $("driveDisconnectBtn").addEventListener("click", function () { Drive.disconnect(); });
+    $("syncChip").addEventListener("click", function () {
+      if (!Drive.connected) { switchTab("ajustes"); Drive.connect(true); }
+      else Drive.saveNow();
+    });
+
+    /* ---------- backup manual ---------- */
+    $("exportBtn").addEventListener("click", function () {
+      var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "backup-nvprint3d.json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      toast("Backup exportado: backup-nvprint3d.json");
+    });
+    $("importBtn").addEventListener("click", function () { $("importFile").click(); });
+    $("importFile").addEventListener("change", function () {
+      var f = ($("importFile").files || [])[0];
+      $("importFile").value = "";
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var data = JSON.parse(String(reader.result));
+          if (!data || !Array.isArray(data.products) || !Array.isArray(data.sales)) throw new Error("formato");
+          askConfirm("Importar backup?", "Os dados atuais deste aparelho serão substituídos pelos do arquivo (" + data.products.length + " produtos, " + data.sales.length + " vendas).", function () {
+            data.settings = Object.assign({}, DEFAULT_SETTINGS, data.settings || {});
+            state = data;
+            persist(); fillSettingsForm(); renderAll();
+            toast("Backup importado com sucesso.");
+          });
+        } catch (e) { toast("Arquivo de backup inválido."); }
+      };
+      reader.readAsText(f);
+    });
+
+    /* ---------- apagar dados ---------- */
+    $("wipeBtn").addEventListener("click", function () {
+      askConfirm("Apagar tudo deste aparelho?", "Produtos, vendas e ajustes salvos neste aparelho serão apagados. Isso não apaga o arquivo do Google Drive.", function () {
+        state = blankState();
+        persist({ skipDrive: true });
+        fillSettingsForm(); renderAll();
+        toast("Dados deste aparelho apagados.");
+      });
+    });
+
+    /* ---------- confirmar genérico ---------- */
+    $("confirmNo").addEventListener("click", function () { $("confirmModal").hidden = true; confirmCb = null; });
+    $("confirmYes").addEventListener("click", function () {
+      var cb = confirmCb; confirmCb = null;
+      $("confirmModal").hidden = true;
+      if (cb) cb();
+    });
+
+    /* ---------- fechar modais clicando fora ---------- */
+    document.querySelectorAll(".modal-back").forEach(function (back) {
+      back.addEventListener("click", function (ev) {
+        if (ev.target !== back) return;
+        if (back.id === "scannerModal") stopScanner();
+        else if (back.id === "confirmModal") { back.hidden = true; confirmCb = null; }
+        else back.hidden = true;
+      });
+    });
+
+    function renderAll() {
+      renderCatalog();
+      renderSales();
+      renderReports();
+    }
+
+    /* ---------- início ---------- */
+    if (sessionEmail && ALLOWED_EMAILS.indexOf(sessionEmail) > -1) {
+      showApp();
+    } else {
+      $("loginView").hidden = false;
+    }
+    </script>
+  </body>
+</html>
